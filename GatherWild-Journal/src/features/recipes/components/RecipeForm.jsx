@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "../../styles/journal.css";
+import "../../../styles/journal.css";
 
 // This file is responsible for displaying recipe fields and validating input. It then returns the form data.
 // Returned fields match the 'recipes' table: title, url, have_made, notes

@@ -18,7 +18,7 @@ import HomePage from "./features/HomePage";
 import DashboardPage from "@/features/journal/DashboardPage";
 import CreateEntryPage from "@/features/journal/CreateEntryPage";
 import EditEntryPage from "@/features/journal/EditEntryPage";
-import Recipes from "../src/features/filler_content/Recipes"
+import Recipes from "../src/features/recipes/Recipes"
 
 
 const router = createBrowserRouter([

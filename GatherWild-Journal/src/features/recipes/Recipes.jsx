@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import "../../styles/styles.css";
-import RecipeForm from "./RecipeForm";
+import RecipeForm from "./components/RecipeForm";
 import { createRecipe, getRecipes, deleteRecipe } from "./recipeService";
 import PageDivider from "../../assets/images/page_divider2.png";
 import trashIcon from "../../assets/icons/trashcan.png";
