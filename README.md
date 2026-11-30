@@ -8,11 +8,17 @@ Users can create an account, log in securely, record foraging observations, uplo
 
 ## 📸 Screenshots
 
-### Dashboard
-![Dashboard](https://github.com/erbloss/WildCraft-Journal/tree/main/GatherWild-Journal/screenshots/dashboard.png)
+### Existing Journal Entry Carousel
+![Dashboard](https://github.com/erbloss/WildCraft-Journal/tree/main/GatherWild-Journal/screenshots/joural_carousel_screenshot.png)
 
 ### Create Journal Entry
-![Create Entry](https://github.com/erbloss/WildCraft-Journal/tree/main/GatherWild-Journal/screenshots/create-entry.png)
+![Create Entry](https://github.com/erbloss/WildCraft-Journal/tree/main/GatherWild-Journal/screenshots/new_entry_screenshot.png)
+
+### Edit Existing Journal Entry
+![Create Entry](https://github.com/erbloss/WildCraft-Journal/tree/main/GatherWild-Journal/screenshots/edit_entry_screenshot.png)
+
+### Recipes Section
+![Create Entry](https://github.com/erbloss/WildCraft-Journal/tree/main/GatherWild-Journal/screenshots/recipes_screenshot.png)
 
 ---
 
