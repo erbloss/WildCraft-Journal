@@ -20,6 +20,12 @@ function getSavedLocation() {
     }
 }
 
+// split a saved location name like "Portland, Oregon" into city and state
+function splitLocationName(name) {
+    const [city, ...rest] = name.split(", ");
+    return { city, state: rest.join(", ") };
+}
+
 export default function Weather() {
 
     const [cityInput, setCityInput] = useState("");
@@ -79,6 +85,8 @@ export default function Weather() {
         await loadWeather(loc);
     }
 
+    const { city, state } = location ? splitLocationName(location.name) : {};
+
     return (
         <div className="white-backer mb-10">
             <h2>Today's Forecast:</h2>
@@ -100,6 +108,17 @@ export default function Weather() {
             {!loading && !error && weather && location && (
                 <div>
 
+
+
+                    {/* pin on the left, city (line 1) and state (line 2) on the right */}
+                    <h3 className="weather-location">
+                        <img src={ping} alt="map marker image" width="25"></img>
+                        <span className="weather-location-text">
+                            <strong>{city}</strong>
+                            {state && <small>{state}</small>}
+                        </span>
+                    </h3>
+
                     <div className="weather-sky">
                         <img
                             className="weather-icon"
@@ -109,12 +128,7 @@ export default function Weather() {
                         />
                     </div>
 
-                    <h3 className="weather-location">
-                        <img src={ping} alt="map marker image" width="25"></img>
-                        <strong>{location.name}</strong></h3>
-
-                    <p><strong>High:</strong> {weather.high}°F</p>
-                    <p><strong>Low:</strong> {weather.low}°F</p>
+                    <p><strong>High:</strong> {weather.high}°F <strong>Low:</strong> {weather.low}°F</p>
                     <p><strong>Humidity:</strong> {weather.humidity}%</p>
                     <p><strong>Wind:</strong> {weather.windSpeed} mph</p>
                 </div>

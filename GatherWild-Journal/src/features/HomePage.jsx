@@ -1,10 +1,14 @@
 import leaf from "../assets/images/leaf.png";
+import pageDivider from "../assets/images/page_divider2.png";
+
 
 export default function HomePage() {
     return (
         <div className="container-centered">
             <h1>Welcome to WildCraft Journal!</h1>
-            <h3 className="orange-backer">⋆˙ ⟢ Your favorite foraging companion ⟢ ˙⋆</h3>
+            <div className="page-divider-container">
+                <img src={pageDivider}></img>
+            </div>
 
             <div className="row ">
                 <div className="col white-backer">

@@ -45,7 +45,7 @@ export default function Facts() {
                     <p className="fact-scientific"><em>{fact.scientificName}</em></p>
                     <p>{fact.summary}</p>
                     <a href={fact.wikipediaUrl} target="_blank" rel="noreferrer">
-                        Read more
+                        More info ≫
                     </a>
                 </div>
             )}

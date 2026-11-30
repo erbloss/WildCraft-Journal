@@ -4,6 +4,7 @@ import { getEntries, uploadJournalImage, updateEntry, deleteEntry } from "./jour
 import { supabase } from "../../lib/supabase";
 import defaultImage from "../../assets/images/leaf.png";
 import JournalForm from "./components/JournalForm";
+import PageDivider from "../../assets/images/page_divider2.png";
 import "../../styles/journal.css";
 
 /* 
@@ -117,6 +118,13 @@ export default function EditEntryPage() {
     return (
         <div>
             <h1>Edit An Entry</h1>
+            <div className="page-divider-container">
+                <img
+                    src={PageDivider}
+                    alt="decorative page divider"
+                ></img>
+            </div>
+
             <div className="container-centered">
                 <select
                     value={selectedId}

@@ -1,7 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { createEntry, getUserID, uploadJournalImage } from "./journalService";
-import { supabase } from "../../lib/supabase";
-import { SupabaseClient } from "@supabase/supabase-js";
+import PageDivider from "../../assets/images/page_divider2.png";
 import JournalForm from "./components/JournalForm";
 
 // Used to upload images and inserts a new record/entry into Supabase
@@ -50,6 +49,13 @@ export default function CreateEntryPage() {
     return (
         <div className="container-centered">
             <h1>Log a New Journal Entry</h1>
+
+            <div className="page-divider-container">
+                <img
+                    src={PageDivider}
+                    alt="decorative page divider"
+                ></img>
+            </div>
 
             <JournalForm
                 onSubmit={handleCreate}

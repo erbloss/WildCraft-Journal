@@ -41,7 +41,6 @@ export async function getEntries() {
 export async function updateEntry(entryID, entryData) {
     console.log("entryId:", entryID);
     console.log("entryData:", entryData);
-
     const { data, error } = await supabase
         .from("journal_entries")
         .update(entryData)

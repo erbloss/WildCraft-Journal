@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { getEntries } from "./journalService.js";
 import JournalCard from "./components/JournalCard.jsx";
+import PageDivider from "../../assets/images/page_divider2.png";
 import "../../styles/styles.css"
 import "../../styles/journal.css"
 /*
@@ -71,8 +72,15 @@ export default function DashboardPage() {
         <div>
             <h1>Your Foraging Companion</h1>
 
+            <div className="page-divider-container">
+                <img
+                    src={PageDivider}
+                    alt="decorative page divider"
+                ></img>
+            </div>
+
             {/* Sorting drop down*/}
-            <div className="journal-sort">
+            <div className="journal-sort mt-10">
                 <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value)}
@@ -86,7 +94,7 @@ export default function DashboardPage() {
             </div>
 
             {/* Journal card carousel */}
-            <div className="journal-grid">
+            <div className="journal-grid mt-10">
 
                 {sortedEntries.map((entry) => (
                     <JournalCard
