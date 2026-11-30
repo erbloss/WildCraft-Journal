@@ -67,14 +67,18 @@
     flex-direction: column;
 }
 
-.soil-background {
-    opacity: 0.6;
-    left: 0;
-    top: 0;
+/* soil texture tiled at a fixed size so it looks the same on every page,
+   no matter how much content there is (it never stretches) */
+.background-wrap::before {
+    content: "";
     position: absolute;
-    height: 100%;
-    width: 100%;
-    min-height: 600px;
+    inset: 0;
+    background-image: url('../assets/textures/Texturelabs_Soil_128S.jpg');
+    background-size: 600px auto;
+    background-repeat: repeat;
+    background-position: top left;
+    opacity: 0.6;
+    pointer-events: none;
 }
 
 .content-container {

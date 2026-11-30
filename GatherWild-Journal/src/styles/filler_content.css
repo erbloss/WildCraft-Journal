@@ -60,6 +60,25 @@
     font-weight: normal;
 }
 
+/* small screens (same breakpoint as the hamburger menu):
+   sky icon on row 1, city on row 2, state on row 3, all centered */
+@media (max-width: 767px) {
+    .weather-location {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .weather-location-text {
+        align-items: center;
+        text-align: center;
+    }
+
+    /* loading skeleton: keep its text lines full width once stacked under the circle */
+    .weather-location > div {
+        align-self: stretch;
+    }
+}
+
 /* FACTS --------------------------------- */
 .fact-img {
     width: 100%;

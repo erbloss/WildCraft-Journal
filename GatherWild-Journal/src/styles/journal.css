@@ -34,6 +34,48 @@
     flex-direction: column;
 }
 
+/* fixed 100px box - its size never changes, so the card grid doesn't shift on hover */
+.journal-card-notes {
+    position: relative;
+    height: 100px;
+    margin: 1em 0;
+}
+
+/* 5 lines x 20px = 100px; longer notes are cut off with an ellipsis */
+.journal-card-notes-text {
+    margin: 0;
+    line-height: 20px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+    line-clamp: 5;
+    overflow: hidden;
+}
+
+.journal-card-notes.is-truncated {
+    cursor: help;
+}
+
+/* full note floats over the card below it on hover (or keyboard focus).
+   max-height keeps it inside the card, which clips overflow; very long notes scroll */
+.journal-card-notes.is-truncated:hover .journal-card-notes-text,
+.journal-card-notes.is-truncated:focus .journal-card-notes-text {
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    right: -8px;
+    z-index: 2;
+    display: block;
+    -webkit-line-clamp: unset;
+    line-clamp: none;
+    max-height: 190px;
+    overflow-y: auto;
+    padding: 8px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
+}
+
 .journal-card-button {
     align-self: flex-start;
     margin-top: auto;
@@ -56,6 +98,15 @@
     overflow-y: hidden;
     padding: 1rem;
     scroll-behavior: smooth;
+}
+
+/* small screens (same breakpoint as the hamburger menu in layout.css):
+   cards shrink to 80% of their size. zoom (not transform: scale) so the
+   space each card takes up in the row shrinks too, leaving no empty gaps */
+@media (max-width: 767px) {
+    .journal-card {
+        zoom: 0.8;
+    }
 }
 
 .journal-grid::-webkit-scrollbar {
