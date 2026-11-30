@@ -1,0 +1,123 @@
+/* Styles for Recipes.jsx */
+
+/* NEW RECIPE (COLLAPSIBLE SECTION) ------ */
+/* the toggle button and +/− icon inherit this color */
+.new-recipe-container h2 {
+    color: white;
+    font-family: "Quicksand";
+}
+
+.new-recipe-container h2:hover {
+    color: #F1F3E0;
+}
+
+.collapse-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 10px;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.collapse-toggle:hover {
+    background: none;
+    opacity: 0.8;
+}
+
+/* fixed width so the title doesn't shift when the icon switches between + and − */
+.collapse-icon {
+    display: inline-block;
+    width: 1ch;
+    text-align: center;
+}
+
+/* RECIPE TABLE -------------------------- */
+.existing-recipes {
+    width: 90%;
+    max-width: 900px;
+    /* on narrow screens the table scrolls sideways instead of widening the page */
+    overflow-x: auto;
+    margin-bottom: 20px;
+}
+
+.recipe-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: rgba(255, 255, 255, 0.85);
+    border-radius: 10px;
+    overflow: hidden;
+    font-family: "Quicksand", 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.recipe-table th {
+    background-color: #778873;
+    color: white;
+    text-align: left;
+    padding: 10px 12px;
+}
+
+.recipe-table td {
+    padding: 10px 12px;
+    border-top: 1px solid #D2DCB6;
+    vertical-align: top;
+    color: #0A400C;
+}
+
+.recipe-table tbody tr:hover {
+    background-color: #F1F3E0;
+}
+
+.recipe-table a {
+    color: #CA7842;
+}
+
+.recipe-title {
+    font-weight: bold;
+}
+
+.recipe-made {
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #0A400C;
+}
+
+.recipe-date {
+    white-space: nowrap;
+}
+
+.recipe-delete {
+    width: 1%;
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* RECIPE TABLE SKELETON ----------------- */
+/* matches the table's background while recipes load */
+.recipe-skeleton {
+    background-color: rgba(255, 255, 255, 0.85);
+    border-radius: 10px;
+    padding: 6px 12px;
+}
+
+.recipe-skeleton-row {
+    display: flex;
+    gap: 16px;
+    padding: 6px 0;
+    border-top: 1px solid #D2DCB6;
+}
+
+.recipe-skeleton-row:first-child {
+    border-top: none;
+}

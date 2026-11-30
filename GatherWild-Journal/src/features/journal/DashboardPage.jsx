@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { getEntries } from "./journalService.js";
 import JournalCard from "./components/JournalCard.jsx";
 import PageDivider from "../../assets/images/page_divider2.png";
+import Skeleton, { SkeletonGroup } from "../../components/ui/Skeleton";
 import "../../styles/styles.css"
 import "../../styles/journal.css"
 /*
@@ -64,10 +65,6 @@ export default function DashboardPage() {
         loadEntries();
     }, []);
 
-    if (loading) {
-        return <h2>Loading...</h2>;
-    }
-
     return (
         <div>
             <h1>Your Foraging Companion</h1>
@@ -93,17 +90,38 @@ export default function DashboardPage() {
                 </select>
             </div>
 
-            {/* Journal card carousel */}
-            <div className="journal-grid mt-10">
+            {/* skeleton cards while entries load */}
+            {loading && (
+                <SkeletonGroup label="Loading your journal entries..." className="journal-grid mt-10">
+                    {[0, 1, 2].map((i) => (
+                        <div className="journal-card" key={i}>
+                            <Skeleton height="220px" style={{ borderRadius: 0 }} />
+                            <div className="journal-card-content">
+                                <Skeleton variant="line" width="60%" height="1.4em" style={{ margin: "16px auto" }} />
+                                <Skeleton variant="line" width="70%" />
+                                <Skeleton variant="line" width="85%" />
+                                <Skeleton variant="line" width="50%" />
+                                <Skeleton width="100px" height="36px" style={{ margin: "16px 0" }} />
+                            </div>
+                        </div>
+                    ))}
+                </SkeletonGroup>
+            )}
 
-                {sortedEntries.map((entry) => (
-                    <JournalCard
-                        key={entry.id}
-                        entry={entry}
-                    />
-                ))}
+            {/* Journal card carousel - cards fade in one after another */}
+            {!loading && (
+                <div className="journal-grid mt-10">
 
-            </div>
+                    {sortedEntries.map((entry, index) => (
+                        <JournalCard
+                            key={entry.id}
+                            entry={entry}
+                            index={index}
+                        />
+                    ))}
+
+                </div>
+            )}
 
         </div>
     );

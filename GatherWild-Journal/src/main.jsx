@@ -6,6 +6,7 @@ import {
 } from "react-router-dom";
 
 import "./styles/styles.css";
+import "./styles/animations.css";
 
 import PageContainer from "./components/layout/PageContainer";
 import NotFoundPage from "./components/ui/NotFoundPage";

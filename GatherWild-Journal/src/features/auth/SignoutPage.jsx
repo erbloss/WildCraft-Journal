@@ -22,7 +22,7 @@ export default function SignoutPage() {
             alert("Successfully Signed Out");
 
             // go to login page upon successful submission
-            navigate("/login", { replace: true });
+            navigate("/login", { replace: true, viewTransition: true });
         }
     };
 

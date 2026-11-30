@@ -72,26 +72,30 @@ export default function Navbar() {
                         aria-controls="topnav-links"
                         aria-label={menuOpen ? "Close menu" : "Open menu"}
                     >
-                        {menuOpen ? "✕" : "☰"}
+                        {/* key changes with the icon so it re-mounts and plays the spin-in animation */}
+                        <span key={menuOpen ? "close" : "open"} className="menu-icon" aria-hidden="true">
+                            {menuOpen ? "✕" : "☰"}
+                        </span>
                     </button>
 
+                    {/* viewTransition cross-fades the page when navigating */}
                     <div
                         id="topnav-links"
                         className={`topnav-links ${menuOpen ? "open" : ""}`}
                         onClick={handleLinkClick}
                     >
-                        <Link to="/">Home </Link>
+                        <Link to="/" viewTransition>Home </Link>
 
                         {user ? (
                             <>
-                                <Link to="/dashboard">My Journal</Link>
-                                <Link to="/entries">New Entry</Link>
-                                <Link to="/edit">Edit Entry</Link>
-                                <Link to="/recipes">Recipes</Link>
-                                <Link to="/signout">Sign Out</Link>
+                                <Link to="/dashboard" viewTransition>My Journal</Link>
+                                <Link to="/entries" viewTransition>New Entry</Link>
+                                <Link to="/edit" viewTransition>Edit Entry</Link>
+                                <Link to="/recipes" viewTransition>Recipes</Link>
+                                <Link to="/signout" viewTransition>Sign Out</Link>
                             </>
                         ) : (
-                            <Link to="/login">Sign In</Link>
+                            <Link to="/login" viewTransition>Sign In</Link>
 
                         )}
                     </div>

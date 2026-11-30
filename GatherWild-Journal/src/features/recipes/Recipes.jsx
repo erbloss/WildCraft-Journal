@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
-import "../../styles/styles.css";
+import "../../styles/recipes.css";
 import RecipeForm from "./components/RecipeForm";
 import { createRecipe, getRecipes, deleteRecipe } from "./recipeService";
+import Skeleton, { SkeletonGroup } from "../../components/ui/Skeleton";
 import PageDivider from "../../assets/images/page_divider2.png";
 import trashIcon from "../../assets/icons/trashcan.png";
 
@@ -52,6 +53,9 @@ export default function Recipes() {
     const [deleteError, setDeleteError] = useState("");
     // changing this key remounts RecipeForm, which clears its fields after a successful save
     const [formKey, setFormKey] = useState(0);
+    // animation state: id of the most recently added recipe (highlighted) and the recipe being removed
+    const [addedId, setAddedId] = useState(null);
+    const [removingId, setRemovingId] = useState(null);
 
     async function handleSaveRecipe(formData) {
         setSaving(true);
@@ -70,8 +74,9 @@ export default function Recipes() {
             return;
         }
         setFormKey(formKey + 1);
-        // add the new recipe to the top of the list (list is sorted newest first)
+        // add the new recipe to the top of the list (list is sorted newest first) and highlight it
         setRecipes([data, ...recipes]);
+        setAddedId(data.id);
     }
 
     // handle the trashcan button in a recipe row
@@ -88,7 +93,22 @@ export default function Recipes() {
             return;
         }
 
-        setRecipes(recipes.filter((r) => r.id !== recipe.id));
+        // play the fade-out animation; the row is removed from the list when it finishes (see handleRowAnimationEnd)
+        setRemovingId(recipe.id);
+    }
+
+    function handleRowAnimationEnd(e, recipeID) {
+        if (e.animationName === "row-removed") {
+            setRecipes((prev) => prev.filter((r) => r.id !== recipeID));
+            setRemovingId(null);
+        }
+    }
+
+    // class for a table row based on its animation state
+    function getRowClass(recipe, index) {
+        if (recipe.id === removingId) return "row-removing";
+        if (recipe.id === addedId) return "row-added";
+        return index < 10 ? "fade-in-up" : "";
     }
 
     useEffect(() => {
@@ -105,9 +125,6 @@ export default function Recipes() {
         loadRecipes();
     }, []);
 
-    if (loading) {
-        return <h2>Loading...</h2>;
-    }
     return (
         <div className="container-centered">
             <div className="header-container">
@@ -134,14 +151,21 @@ export default function Recipes() {
                     </button>
                 </h2>
 
-                {/* hidden instead of removed so typed input isn't lost when collapsed */}
-                <div id="new-recipe-form" hidden={!formOpen}>
-                    <RecipeForm
-                        key={formKey}
-                        onSubmit={handleSaveRecipe}
-                        loading={saving}
-                    />
-                    {message && <p className="form-message">{message}</p>}
+                {/* animated open/close. Kept mounted so typed input isn't lost when collapsed;
+                    'inert' stops keyboard users tabbing into the form while it is closed */}
+                <div
+                    id="new-recipe-form"
+                    className={`collapsible ${formOpen ? "open" : ""}`}
+                    inert={!formOpen}
+                >
+                    <div className="collapsible-inner">
+                        <RecipeForm
+                            key={formKey}
+                            onSubmit={handleSaveRecipe}
+                            loading={saving}
+                        />
+                        {message && <p className="form-message">{message}</p>}
+                    </div>
                 </div>
             </div>
 
@@ -149,11 +173,25 @@ export default function Recipes() {
                 {loadError && <p className="form-message">{loadError}</p>}
                 {deleteError && <p className="form-message">{deleteError}</p>}
 
-                {!loadError && recipes.length === 0 && (
-                    <p className="form-message">No recipes yet. Add your first one above!</p>
+                {/* skeleton rows while recipes load */}
+                {loading && (
+                    <SkeletonGroup label="Loading your recipes..." className="recipe-skeleton">
+                        {[0, 1, 2, 3].map((i) => (
+                            <div className="recipe-skeleton-row" key={i}>
+                                <Skeleton variant="line" width="30%" />
+                                <Skeleton variant="line" width="20%" />
+                                <Skeleton variant="line" width="15%" />
+                                <Skeleton variant="line" width="25%" />
+                            </div>
+                        ))}
+                    </SkeletonGroup>
                 )}
 
-                {recipes.length > 0 && (
+                {!loading && !loadError && recipes.length === 0 && (
+                    <p className="form-message fade-in-up">No recipes yet. Add your first one above!</p>
+                )}
+
+                {!loading && recipes.length > 0 && (
                     <table className="recipe-table">
                         <thead>
                             <tr>
@@ -166,8 +204,13 @@ export default function Recipes() {
                             </tr>
                         </thead>
                         <tbody>
-                            {recipes.map((recipe) => (
-                                <tr key={recipe.id}>
+                            {recipes.map((recipe, index) => (
+                                <tr
+                                    key={recipe.id}
+                                    className={getRowClass(recipe, index)}
+                                    style={{ "--i": Math.min(index, 10) }}
+                                    onAnimationEnd={(e) => handleRowAnimationEnd(e, recipe.id)}
+                                >
                                     <td className="recipe-title">{recipe.title}</td>
                                     <td>
                                         {recipe.url ? (

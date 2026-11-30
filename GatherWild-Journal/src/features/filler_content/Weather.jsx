@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { getCoordinates, getTodaysWeather } from "./weatherService.js";
-import ping from "../../assets/icons/map_ping.svg";
-import "../../styles/styles.css";
+import Skeleton, { SkeletonGroup } from "../../components/ui/Skeleton";
+import "../../styles/filler_content.css";
 
 /*
 Displays today's high/low temperature, humidity, and wind speed for the user's selected location.
@@ -102,31 +102,43 @@ export default function Weather() {
                 <button type="submit" disabled={loading}>➜</button>
             </form>
 
-            {loading && <p>Loading...</p>}
+            {/* skeleton shaped like the weather details while they load */}
+            {loading && (
+                <SkeletonGroup label="Loading weather...">
+                    <div className="weather-location">
+                        <Skeleton variant="circle" width="3rem" height="3rem" />
+                        <div style={{ flex: 1 }}>
+                            <Skeleton variant="line" width="70%" />
+                            <Skeleton variant="line" width="45%" />
+                        </div>
+                    </div>
+                    <Skeleton variant="line" width="90%" />
+                    <Skeleton variant="line" width="60%" />
+                    <Skeleton variant="line" width="55%" />
+                </SkeletonGroup>
+            )}
             {error && <p>{error}</p>}
 
             {!loading && !error && weather && location && (
-                <div>
+                <div className="fade-in-up">
 
-
-
-                    {/* pin on the left, city (line 1) and state (line 2) on the right */}
+                    {/* sky icon on the left, city (line 1) and state (line 2) on the right */}
                     <h3 className="weather-location">
-                        <img src={ping} alt="map marker image" width="25"></img>
+                        <span className="weather-sky">
+                            <img
+                                className="weather-icon"
+                                src={weather.sky.icon}
+                                alt={weather.sky.label}
+                                title={weather.sky.label}
+                            />
+                        </span>
                         <span className="weather-location-text">
                             <strong>{city}</strong>
                             {state && <small>{state}</small>}
                         </span>
                     </h3>
 
-                    <div className="weather-sky">
-                        <img
-                            className="weather-icon"
-                            src={weather.sky.icon}
-                            alt={weather.sky.label}
-                            title={weather.sky.label}
-                        />
-                    </div>
+
 
                     <p><strong>High:</strong> {weather.high}°F <strong>Low:</strong> {weather.low}°F</p>
                     <p><strong>Humidity:</strong> {weather.humidity}%</p>

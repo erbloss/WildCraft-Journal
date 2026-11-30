@@ -27,7 +27,7 @@ export default function LoginPage() {
             alert("Signed in successfully!");
 
             // go to dashboard of entries upon successful submission
-            navigate("/", { replace: true });
+            navigate("/", { replace: true, viewTransition: true });
         }
     }
 
@@ -79,7 +79,7 @@ export default function LoginPage() {
 
                 <p className="mt-3 text-centered">
                     Don't have an account?{" "}
-                    <Link to="/signup">Sign Up</Link>
+                    <Link to="/signup" viewTransition>Sign Up</Link>
                 </p>
 
                 {message && (

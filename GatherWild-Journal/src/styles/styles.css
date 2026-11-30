@@ -1,3 +1,8 @@
+/* Global styles shared across the app.
+   Feature-specific styles live in their own files:
+   journal.css, recipes.css, filler_content.css, layout.css, animations.css */
+
+/* COLOR PALETTE (reference only) -------- */
 .color-palette {
     color: antiquewhite;
     color: #F1F3E0;
@@ -8,7 +13,7 @@
     color: #CA7842;
 }
 
-/* FONTS -------------------------------*/
+/* FONTS --------------------------------- */
 .amarante-regular {
     font-family: "Amarante", serif;
     font-weight: 400;
@@ -22,24 +27,32 @@
     font-style: normal;
 }
 
-/* MORE  */
+/* BASE ---------------------------------- */
+html,
+body,
+#root {
+    height: 100%;
+    margin: 0;
+}
+
 body {
     background-color: #A1BC98;
     color: #0A400C;
 }
 
+/* TYPOGRAPHY ---------------------------- */
 h1 {
     font-family: "Amarante";
     color: white;
     font-size: 40px;
     letter-spacing: 5px;
     text-align: center;
+    margin-bottom: 0px;
 }
 
 h2 {
-    font-family: "Quicksand";
-    color: #A1BC98;
-
+    font-family: "Amarante";
+    color: white;
 }
 
 h3 {
@@ -51,6 +64,12 @@ p {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+label {
+    font-weight: bold;
+    color: white;
+}
+
+/* FORM INPUTS --------------------------- */
 input,
 select,
 textarea {
@@ -88,6 +107,29 @@ input::file-selector-button:hover {
     background-color: #596556;
 }
 
+.bordered-form {
+    max-width: 400px;
+    justify-content: center;
+    align-items: center;
+}
+
+.preview-img {
+    display: flex;
+    max-width: 300px;
+    max-height: 300px;
+    object-fit: contain;
+    border: 1px solid white;
+    margin: 10px 0;
+}
+
+.alert {
+    color: rgb(172, 2, 2);
+    font-weight: bold;
+    font-family: "Quickssand";
+    text-transform: uppercase;
+}
+
+/* LISTS --------------------------------- */
 ul {
     list-style: none;
     padding: 0;
@@ -102,11 +144,7 @@ li {
     border-radius: 8px;
 }
 
-label {
-    font-weight: bold;
-    color: white;
-}
-
+/* BUTTONS ------------------------------- */
 button,
 .button {
     border-radius: 8px;
@@ -125,7 +163,6 @@ button,
     text-transform: capitalize;
     letter-spacing: normal;
     text-align: center;
-
 }
 
 button:hover,
@@ -139,54 +176,39 @@ button:hover,
     margin: 10px;
 }
 
+.signout-btn {
+    background-color: rgba(0, 0, 0, 0);
+    margin: 0px;
+}
+
+/* small clickable icon (e.g. trashcan) - overrides the default orange button styles */
+.icon-button {
+    background: none;
+    border: none;
+    padding: 4px;
+    margin: 0;
+    min-width: 0;
+    line-height: 0;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.icon-button img {
+    width: 27px;
+    height: 27px;
+}
+
+.icon-button:hover {
+    background-color: #D2DCB6;
+}
+
+/* LAYOUT -------------------------------- */
 .container-centered {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     padding: 2px;
-}
-
-.text-centered {
-    text-align: center;
-    align-items: center;
-}
-
-.text-right {
-    text-align: right;
-    color: #778873;
-}
-
-.text-capitalized {
-    text-transform: capitalize;
-}
-
-.mt-3 {
-    margin-top: 3px;
-}
-
-.mb-10 {
-    margin-bottom: 10px;
-}
-
-.mt-10 {
-    margin-top: 10px;
-}
-
-.p-10 {
-    padding: 10px;
-}
-
-.signout-btn {
-    background-color: rgba(0, 0, 0, 0);
-    margin: 0px;
-}
-
-html,
-body,
-#root {
-    height: 100%;
-    margin: 0;
 }
 
 .flex-container {
@@ -211,7 +233,6 @@ body,
     display: flex;
     justify-content: center;
     text-align: center;
-
 }
 
 .col {
@@ -221,6 +242,7 @@ body,
     margin: 20px;
 }
 
+/* BACKGROUNDS --------------------------- */
 .orange-backer {
     background-color: #ca7842bd;
     border-radius: 10px;
@@ -233,150 +255,11 @@ body,
     padding: 20px;
 }
 
-.preview-img {
-    display: flex;
-    max-width: 300px;
-    max-height: 300px;
-    object-fit: contain;
-    border: 1px solid white;
-    margin: 10px 0;
+.green-backer {
+    background-color: #778873;
 }
 
-.bordered-form {
-    max-width: 400px;
-    justify-content: center;
-    align-items: center;
-}
-
-.alert {
-    color: rgb(172, 2, 2);
-    font-weight: bold;
-    font-family: "Quickssand";
-    text-transform: uppercase;
-}
-
-/* WEATHER ------------ */
-.weather-form {
-    display: flex;
-    gap: 5px;
-    margin: 10px 0;
-}
-
-.weather-form input {
-    flex: 1;
-    min-width: 100px;
-    margin: 0;
-    border: 1px solid #ccc;
-}
-
-.weather-form button {
-    min-width: 40px;
-    margin: 0;
-}
-
-.weather-sky {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin-bottom: 10px;
-}
-
-.weather-icon {
-    width: 3rem;
-    height: 3rem;
-    opacity: 50%;
-}
-
-/* pin on the left spanning both lines, city and state stacked on the right */
-.weather-location {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-}
-
-.weather-location img {
-    opacity: 50%;
-    flex-shrink: 0;
-    /* tall enough to span the city and state lines */
-    width: 36px;
-    height: 36px;
-}
-
-.weather-location-text {
-    display: flex;
-    flex-direction: column;
-    text-align: left;
-    line-height: 1.2;
-}
-
-.weather-location-text small {
-    font-size: 0.75em;
-    font-weight: normal;
-}
-
-/* FACTS ------------ */
-.fact-img {
-    width: 100%;
-    height: 140px;
-    object-fit: cover;
-    border-radius: 8px;
-    margin-bottom: 10px;
-}
-
-.fact-name {
-    text-transform: capitalize;
-    margin-bottom: 0;
-}
-
-.fact-scientific {
-    margin-top: 0;
-    color: #596556;
-}
-
-/* COLLAPSIBLE SECTION ------------ */
-/* the toggle button and +/− icon inherit this color */
-.new-recipe-container h2 {
-    color: white;
-}
-
-.new-recipe-container h2:hover {
-    color: #F1F3E0;
-}
-
-.collapse-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    gap: 10px;
-    background: none;
-    border: none;
-    padding: 0;
-    margin: 0;
-    min-width: 0;
-    color: inherit;
-    font: inherit;
-    letter-spacing: inherit;
-    text-transform: inherit;
-    text-align: left;
-    cursor: pointer;
-}
-
-.collapse-toggle:hover {
-    background: none;
-    opacity: 0.8;
-}
-
-/* fixed width so the title doesn't shift when the icon switches between + and − */
-.collapse-icon {
-    display: inline-block;
-    width: 1ch;
-    text-align: center;
-}
-
-/* PAGE DIVIDER ------------ */
+/* PAGE DIVIDER -------------------------- */
 .page-divider-container {
     width: 75%;
     margin: 10px auto;
@@ -390,79 +273,35 @@ body,
     opacity: 50%;
 }
 
-/* RECIPE TABLE ------------ */
-.existing-recipes {
-    width: 90%;
-    max-width: 900px;
-    /* on narrow screens the table scrolls sideways instead of widening the page */
-    overflow-x: auto;
-    margin-bottom: 20px;
-}
-
-.recipe-table {
-    width: 100%;
-    border-collapse: collapse;
-    background-color: rgba(255, 255, 255, 0.85);
-    border-radius: 10px;
-    overflow: hidden;
-    font-family: "Quicksand", 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
-.recipe-table th {
-    background-color: #778873;
-    color: white;
-    text-align: left;
-    padding: 10px 12px;
-}
-
-.recipe-table td {
-    padding: 10px 12px;
-    border-top: 1px solid #D2DCB6;
-    vertical-align: top;
-    color: #0A400C;
-}
-
-.recipe-table tbody tr:hover {
-    background-color: #F1F3E0;
-}
-
-.recipe-table a {
-    color: #CA7842;
-}
-
-.recipe-title {
-    font-weight: bold;
-}
-
-.recipe-date {
-    white-space: nowrap;
-}
-
-.recipe-delete {
-    width: 1%;
+/* UTILITIES ----------------------------- */
+.text-centered {
     text-align: center;
-    vertical-align: middle;
+    align-items: center;
 }
 
-/* small clickable icon (e.g. trashcan) - overrides the default orange button styles */
-.icon-button {
-    background: none;
-    border: none;
-    padding: 4px;
-    margin: 0;
-    min-width: 0;
-    line-height: 0;
-    cursor: pointer;
-    border-radius: 6px;
+.text-right {
+    text-align: right;
+    color: #778873;
 }
 
-.icon-button img {
-    width: 27px;
-    height: 27px;
+.text-capitalized {
+    text-transform: capitalize;
 }
 
-.icon-button:hover {
-    background-color: #D2DCB6;
+.mt-3 {
+    margin-top: 3px;
+}
+
+.mt-10 {
+    margin-top: 10px;
+}
+
+.mb-10 {
+    margin-bottom: 10px;
+}
+
+.p-10 {
+    padding: 10px;
 }
 
 /* text read by screen readers but not shown on screen */
@@ -476,11 +315,4 @@ body,
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border: 0;
-}
-
-.recipe-made {
-    text-align: center;
-    font-size: 1.2em;
-    font-weight: bold;
-    color: #0A400C;
 }

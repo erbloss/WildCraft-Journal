@@ -6,9 +6,11 @@ import defaultImage from "../../../assets/images/leaf.png";
 import locationIcon from "../../../assets/icons/map_ping.svg";
 import foundIcon from "../../../assets/icons/magnifier.svg";
 
-export default function JournalCard({ entry }) {
+// index: position in the list, used to stagger the fade-in animation
+export default function JournalCard({ entry, index = 0 }) {
     return (
-        <article className="journal-card">
+        // stagger is capped at 10 so long lists don't wait seconds for the last cards
+        <article className="journal-card fade-in-up" style={{ "--i": Math.min(index, 10) }}>
 
             <img
                 className="journal-card-img"
@@ -43,6 +45,7 @@ export default function JournalCard({ entry }) {
 
                 <Link
                     to={`/edit/${entry.id}`}
+                    viewTransition
                     className="button journal-card-button"
                 >
                     View / Edit

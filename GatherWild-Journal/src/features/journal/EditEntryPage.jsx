@@ -99,7 +99,7 @@ export default function EditEntryPage() {
         });
 
         alert("Entry has been updated");
-        navigate("/dashboard", { replace: true });
+        navigate("/dashboard", { replace: true, viewTransition: true });
     }
 
     // handle delete 
@@ -112,7 +112,7 @@ export default function EditEntryPage() {
         await loadEntries();
         setEntry(null);
         setSelectedId("");
-        navigate("/dashboard", { replace: true });
+        navigate("/dashboard", { replace: true, viewTransition: true });
     }
 
     return (
@@ -155,7 +155,7 @@ export default function EditEntryPage() {
 
                         />
                     </div>
-                    <h2 className="entry-species text-centered">
+                    <h2 className="entry-species text-centered green-backer">
                         <strong>{entry.species_found}</strong></h2>
 
 

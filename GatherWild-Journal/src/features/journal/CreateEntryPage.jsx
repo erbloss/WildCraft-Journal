@@ -42,7 +42,7 @@ export default function CreateEntryPage() {
         alert("Journal Entry Created!");
 
         // go to dashboard of entries upon successful submission
-        navigate("/dashboard", { replace: true });
+        navigate("/dashboard", { replace: true, viewTransition: true });
     }
 
 

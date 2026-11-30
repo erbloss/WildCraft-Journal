@@ -165,19 +165,46 @@
     background-color: white;
 }
 
+/* ☰ / ✕ icon spins in each time it changes (the span re-mounts via its key in Navbar.jsx) */
+@keyframes menu-icon-spin {
+    from {
+        opacity: 0;
+        transform: rotate(-90deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: rotate(0);
+    }
+}
+
+.menu-icon {
+    display: inline-block;
+    animation: menu-icon-spin 0.25s ease-out;
+}
+
 @media (max-width: 767px) {
     .menu-toggle {
         display: block;
     }
 
-    /* links are hidden until the hamburger is opened, then stack vertically */
+    /* links slide down when the hamburger is opened, then stack vertically.
+       visibility keeps closed links out of the keyboard tab order */
     .topnav-links {
-        display: none;
         clear: both;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        visibility: hidden;
+        transition: max-height 0.3s ease, opacity 0.3s ease, visibility 0s linear 0.3s;
     }
 
     .topnav-links.open {
-        display: block;
+        /* taller than the full menu so nothing is clipped */
+        max-height: 400px;
+        opacity: 1;
+        visibility: visible;
+        transition: max-height 0.3s ease, opacity 0.3s ease, visibility 0s;
     }
 
     .topnav-links a {

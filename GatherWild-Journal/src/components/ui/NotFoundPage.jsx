@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 export default function NotFoundPage() {
     return (
         <div className="">404 Page Not Found
-            <Link to="/">Return</Link>
+            <Link to="/" viewTransition>Return</Link>
         </div>
     );
 }

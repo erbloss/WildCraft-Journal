@@ -8,6 +8,10 @@
     margin: 0px 10px;
 }
 
+.journal-card h2 {
+    color: #A1BC98;
+}
+
 .journal-card:hover {
     transform: translateY(-4px);
 }
@@ -21,6 +25,7 @@
 .journal-img {
     max-width: 50%;
     border-radius: 12px;
+    max-height: 400px;
 }
 
 .journal-card-content {
@@ -40,7 +45,7 @@
     font-family: "Amarante";
     text-transform: capitalize;
     margin: 10px 0 0 0;
-    padding: 0px;
+    padding: 10px;
     letter-spacing: 3px;
 }
 

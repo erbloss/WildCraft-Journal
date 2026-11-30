@@ -1,0 +1,80 @@
+/* Styles for left-column filler content: Weather.jsx and Facts.jsx */
+
+/* WEATHER ------------------------------- */
+.weather-form {
+    display: flex;
+    gap: 5px;
+    margin: 10px 0;
+}
+
+.weather-form input {
+    flex: 1;
+    min-width: 100px;
+    margin: 0;
+    border: 1px solid #ccc;
+}
+
+.weather-form button {
+    min-width: 40px;
+    margin: 0;
+}
+
+.weather-sky {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.weather-icon {
+    width: 3rem;
+    height: 3rem;
+    opacity: 50%;
+}
+
+/* sky icon on the left spanning both lines, city and state stacked on the right */
+.weather-location {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* when the sky icon sits beside the location, drop its bottom margin so it centers with the text */
+.weather-location .weather-sky {
+    margin-bottom: 0;
+    flex-shrink: 0;
+}
+
+.weather-location-text {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    line-height: 1.2;
+    color: #A1BC98;
+}
+
+.weather-location-text small {
+    font-size: 0.75em;
+    font-weight: normal;
+}
+
+/* FACTS --------------------------------- */
+.fact-img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.fact-name {
+    text-transform: capitalize;
+    margin-bottom: 0;
+}
+
+.fact-scientific {
+    margin-top: 0;
+    color: #596556;
+}

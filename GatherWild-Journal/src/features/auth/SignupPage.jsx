@@ -31,7 +31,7 @@ export default function SignupPage() {
                 alert("Sign-up successful!");
 
                 // go to login page upon successful submission
-                navigate("/login", { replace: true });
+                navigate("/login", { replace: true, viewTransition: true });
             }
         }
         else {
@@ -101,7 +101,7 @@ export default function SignupPage() {
 
                 <p className="mt-3 text-centered">
                     Already have an account?{" "}
-                    <Link to="/login">Sign In</Link>
+                    <Link to="/login" viewTransition>Sign In</Link>
                 </p>
 
                 {

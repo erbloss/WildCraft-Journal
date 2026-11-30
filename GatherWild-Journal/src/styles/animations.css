@@ -1,0 +1,142 @@
+/*
+Shared animations used across the app.
+Every animation here is switched off for users who have "reduce motion" turned on (see bottom of file).
+*/
+
+/* FADE IN ------------
+   add .fade-in-up to an element to fade it in and rise slightly.
+   for a staggered list, set --i to the item's index: style={{ "--i": index }} */
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    /* 'backwards' only applies the starting state during the delay, so hover transforms still work afterwards */
+    animation: fade-in-up 0.4s ease-out backwards;
+    animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+
+/* SKELETON LOADING ------------
+   grey placeholder shapes with a soft shimmer, shown while data loads */
+@keyframes skeleton-shimmer {
+    from {
+        background-position: 200% 0;
+    }
+
+    to {
+        background-position: -200% 0;
+    }
+}
+
+.skeleton {
+    display: block;
+    border-radius: 6px;
+    background: linear-gradient(90deg, #e6e9dc 25%, #F1F3E0 50%, #e6e9dc 75%);
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton-line {
+    height: 0.9em;
+    margin: 8px 0;
+}
+
+.skeleton-circle {
+    border-radius: 50%;
+}
+
+
+/* COLLAPSIBLE ------------
+   animates between closed and open height using grid rows (works with any content height).
+   structure: <div class="collapsible [open]"><div class="collapsible-inner">...</div></div> */
+.collapsible {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.3s ease, opacity 0.3s ease;
+}
+
+.collapsible.open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.collapsible-inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+
+/* TABLE ROWS ------------ */
+/* newly added row: fade in with a brief highlight */
+@keyframes row-added {
+    from {
+        opacity: 0;
+        background-color: #D2DCB6;
+    }
+
+    30% {
+        opacity: 1;
+        background-color: #D2DCB6;
+    }
+
+    to {
+        background-color: transparent;
+    }
+}
+
+.row-added {
+    animation: row-added 1.2s ease-out;
+}
+
+/* row being deleted: fade and slide out before it is removed */
+@keyframes row-removed {
+    to {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+}
+
+.row-removing {
+    animation: row-removed 0.25s ease-in forwards;
+    pointer-events: none;
+}
+
+
+/* PAGE TRANSITIONS ------------
+   cross-fade between pages using the browser's View Transitions API
+   (enabled per link with React Router's viewTransition prop) */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.25s;
+}
+
+
+/* REDUCED MOTION ------------
+   respect the user's operating system setting to minimize motion */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}

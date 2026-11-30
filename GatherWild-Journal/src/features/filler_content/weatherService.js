@@ -7,7 +7,7 @@ Contains functions for fetching weather data from Open-Meteo (free, no API key r
 import clearDayIcon from "../../assets/icons/clear_day.svg";
 import clearNightIcon from "../../assets/icons/clear_night.svg";
 import partlyCloudyDayIcon from "../../assets/icons/partly_cloudy_day.svg";
-import partlyCloudyNightIcon from "../../assets/partly_cloudy_night.svg";
+import partlyCloudyNightIcon from "../../assets/icons/partly_cloudy_night.svg";
 import overcastIcon from "../../assets/icons/overcast.svg";
 import foggyIcon from "../../assets/icons/foggy.svg";
 import rainIcon from "../../assets/icons/rain.svg";
