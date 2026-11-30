@@ -25,7 +25,7 @@ export async function getUserID() {
 export async function getEntry(id) {
     const { data: { user } } = await supabase.auth.getUser();
     const { data, error } = await supabase
-        .from("journal_entires")
+        .from("journal_entries")
         .getEntry();
     return { data, error };
 };
