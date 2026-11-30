@@ -9,7 +9,7 @@ Users can create an account, log in securely, record foraging observations, uplo
 ## 📸 Screenshots
 
 ### Existing Journal Entry Carousel
-![Journal Entries](https://github.com/erbloss/WildCraft-Journal/tree/main/GatherWild-Journal/screenshots/joural_carousel_screenshot.png)
+![Journal Entries](https://github.com/erbloss/WildCraft-Journal/tree/main/GatherWild-Journal/screenshots/journal_carousel_screenshot.png)
 
 ### Create Journal Entry
 ![Create Entry](https://github.com/erbloss/WildCraft-Journal/tree/main/GatherWild-Journal/screenshots/new_entry_screenshot.png)
