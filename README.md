@@ -7,16 +7,16 @@ A full-stack foraging journal built with **React 19**, **Vite**, and **Supabase*
 ## 📸 Screenshots
 
 ### Existing Journal Entry Carousel
-![Journal Entries](WildCraft_Journal/screenshots/journal_carousel_screenshot.png)
+![Journal Entries](screenshots/journal_carousel_screenshot.png)
 
 ### Create Journal Entry
-![Create Entry](WildCraft_Journal/screenshots/new_entry_screenshot.png)
+![Create Entry](screenshots/new_entry_screenshot.png)
 
 ### Edit Existing Journal Entry
-![Edit Entry](WildCraft_Journal/screenshots/edit_entry_screenshot.png)
+![Edit Entry](screenshots/edit_entry_screenshot.png)
 
 ### Recipes Section
-![Recipes](WildCraft_Journal/screenshots/recipes_screenshot.png)
+![Recipes](screenshots/recipes_screenshot.png)
 
 ---
 
@@ -76,11 +76,9 @@ A full-stack foraging journal built with **React 19**, **Vite**, and **Supabase*
 
 ```bash
 git clone https://github.com/erbloss/WildCraft_Journal.git
-cd WildCraft_Journal/WildCraft_Journal
+cd WildCraft_Journal
 npm install
 ```
-
-The React app lives in the inner `WildCraft_Journal/` folder, so run all `npm` commands from there.
 
 ### 2. Set up Supabase
 
@@ -97,7 +95,7 @@ In your Supabase project, create the following:
 
 ### 3. Add environment variables
 
-Create a `.env` file in `WildCraft_Journal/` (it is already git-ignored):
+Create a `.env` file in the project root (it is already git-ignored):
 
 ```env
 VITE_SUPABASE_URL=your_project_url
@@ -128,7 +126,7 @@ Then open the local URL that Vite prints (usually http://localhost:5173).
 ## 📂 Project Structure
 
 ```text
-WildCraft_Journal/src/
+src/
 ├── assets/            # icons, images, background textures
 ├── components/
 │   ├── layout/        # Navbar, Footer, PageContainer, LeftColumnContent
