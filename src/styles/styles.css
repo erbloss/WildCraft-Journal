@@ -260,14 +260,10 @@ button:hover,
 }
 
 /* PAGE DIVIDER -------------------------- */
-.page-divider-container {
-    width: 75%;
-    margin: 10px auto;
-}
-
 .page-divider-container img {
     display: block;
-    width: 100%;
+    margin: 0 auto;
+    width: 30%;
     aspect-ratio: 6 / 1;
     object-position: center;
     opacity: 50%;
