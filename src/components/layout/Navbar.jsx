@@ -92,6 +92,8 @@ export default function Navbar() {
                                 <Link to="/entries" viewTransition>New Entry</Link>
                                 <Link to="/edit" viewTransition>Edit Entry</Link>
                                 <Link to="/recipes" viewTransition>Recipes</Link>
+                                <Link to="/settings"
+                                    viewTransition>Settings</Link>
                                 <Link to="/signout" viewTransition>Sign Out</Link>
                             </>
                         ) : (

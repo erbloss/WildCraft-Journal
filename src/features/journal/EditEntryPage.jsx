@@ -5,7 +5,7 @@ import defaultImage from "../../assets/images/leaf.png";
 import JournalForm from "./components/JournalForm";
 import ImageCarousel from "../../components/ui/ImageCarousel";
 import { getEntryImageUrls } from "../../utils/entryImages";
-import PageDivider from "../../assets/images/page_divider2.png";
+import Header from "../../components/layout/Header";
 import { useToast, useConfirm } from "../../components/ui/useFeedback";
 import "../../styles/journal.css";
 
@@ -107,13 +107,7 @@ export default function EditEntryPage() {
 
     return (
         <div>
-            <h1>Edit An Entry</h1>
-            <div className="page-divider-container">
-                <img
-                    src={PageDivider}
-                    alt="decorative page divider"
-                ></img>
-            </div>
+            <Header title="Edit Entry" />
 
             <div className="container-centered">
                 <select

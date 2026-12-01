@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { getEntries } from "./journalService.js";
 import JournalCard from "./components/JournalCard.jsx";
-import PageDivider from "../../assets/images/page_divider2.png";
+import Header from "../../components/layout/Header.jsx";
 import Skeleton, { SkeletonGroup } from "../../components/ui/Skeleton";
 import "../../styles/styles.css"
 import "../../styles/journal.css"
@@ -67,14 +67,8 @@ export default function DashboardPage() {
 
     return (
         <div>
-            <h1>Your Foraging Companion</h1>
+            <Header title="My Journal" />
 
-            <div className="page-divider-container">
-                <img
-                    src={PageDivider}
-                    alt="decorative page divider"
-                ></img>
-            </div>
 
             {/* Sorting drop down*/}
             <div className="journal-sort mt-10">

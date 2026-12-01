@@ -1,0 +1,1 @@
+// This page handles database communication for user updates to profile information, changing passwords, and deleting their account.

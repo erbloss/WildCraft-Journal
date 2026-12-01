@@ -20,7 +20,8 @@ import HomePage from "./features/HomePage";
 import DashboardPage from "@/features/journal/DashboardPage";
 import CreateEntryPage from "@/features/journal/CreateEntryPage";
 import EditEntryPage from "@/features/journal/EditEntryPage";
-import Recipes from "../src/features/recipes/Recipes"
+import SettingsPage from "./features/settings/SettingsPage";
+import Recipes from "../src/features/recipes/Recipes";
 
 
 const router = createBrowserRouter([
@@ -78,6 +79,10 @@ const router = createBrowserRouter([
                     {
                         path: "/signout",
                         element: <SignoutPage />,
+                    },
+                    {
+                        path: "/settings",
+                        element: <SettingsPage />,
                     },
                     {
                         path: "/recipes",

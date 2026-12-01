@@ -1,14 +1,12 @@
 import leaf from "../assets/images/leaf.png";
-import pageDivider from "../assets/images/page_divider2.png";
+import Header from "../components/layout/Header";
 
 
 export default function HomePage() {
     return (
         <div className="container-centered">
-            <h1>Welcome to WildCraft Journal!</h1>
-            <div className="page-divider-container">
-                <img src={pageDivider}></img>
-            </div>
+            <Header title="Welcome to WildCraft!" />
+
 
             <div className="row ">
                 <div className="col white-backer">
@@ -30,12 +28,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="col white-backer">
-                    <img src={leaf} alt="Leaf image" width="75"></img>
-                    <h3>Need help?
-                        We got you!</h3>
-
-                    <h3>Have suggestions?
-                        Let us know!</h3>
+                    <img src={leaf} alt="Leaf image" width="150"></img>
 
                     <p><strong>DISCLAIMER:</strong> Never munch on a hunch!!! Please be certain that you have correctly identified the plant/fungus in question before consuming anything found or foraged in the wild.  We are not liable in the event of a misidentification. </p>
 

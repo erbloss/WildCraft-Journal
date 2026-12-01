@@ -2,6 +2,7 @@ import { useState } from "react";
 import { signOut } from "./authService.js";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "../../components/ui/useFeedback";
+import Header from "../../components/layout/Header.jsx";
 
 export default function SignoutPage() {
     const toast = useToast();
@@ -31,7 +32,7 @@ export default function SignoutPage() {
     return (
 
         <div className="container-centered">
-            <h1>Are you sure you want to leave?</h1>
+            <Header title="Sign Out?" />
 
             <form onSubmit={handleSubmit} className="button-row">
                 <button

@@ -4,7 +4,7 @@ import RecipeForm from "./components/RecipeForm";
 import { createRecipe, getRecipes, deleteRecipe } from "./recipeService";
 import Skeleton, { SkeletonGroup } from "../../components/ui/Skeleton";
 import { useConfirm } from "../../components/ui/useFeedback";
-import PageDivider from "../../assets/images/page_divider2.png";
+import Header from "../../components/layout/Header";
 import trashIcon from "../../assets/icons/trashcan.png";
 
 const NOTES_PREVIEW_LENGTH = 50;
@@ -134,15 +134,8 @@ export default function Recipes() {
 
     return (
         <div className="container-centered">
-            <div className="header-container">
-                <h1>Recipes</h1>
-                <div className="page-divider-container">
-                    <img
-                        src={PageDivider}
-                        alt="decorative page divider"
-                    ></img>
-                </div>
-            </div>
+            <Header title="Recipes" />
+
 
             <div className="new-recipe-container">
                 <h2>

@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { createEntry, getUserID, uploadJournalImages } from "./journalService";
-import PageDivider from "../../assets/images/page_divider2.png";
+import Header from "../../components/layout/Header";
 import JournalForm from "./components/JournalForm";
 import { useToast } from "../../components/ui/useFeedback";
 
@@ -54,15 +54,7 @@ export default function CreateEntryPage() {
 
     return (
         <div className="container-centered">
-
-
-            <div className="page-divider-container">
-                <h1>Log a New Journal Entry</h1>
-                <img
-                    src={PageDivider}
-                    alt="decorative page divider"
-                ></img>
-            </div>
+            <Header title="New Entry" />
 
             <JournalForm
                 onSubmit={handleCreate}

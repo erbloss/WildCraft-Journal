@@ -67,7 +67,8 @@ body {
 /* TYPOGRAPHY ---------------------------- */
 h1 {
     font-family: var(--font-heading);
-    color: white;
+    color: black;
+    opacity: 50%;
     font-size: 40px;
     letter-spacing: 5px;
     text-align: center;
@@ -334,6 +335,24 @@ a.button {
     width: 30%;
     aspect-ratio: 6 / 1;
     object-position: center;
+    opacity: 50%;
+}
+
+/* PAGE HEADER --------------------------- */
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.page-header h1 {
+    margin: 0;
+}
+
+.page-header img {
+    width: 15%;
+    height: auto;
     opacity: 50%;
 }
 
