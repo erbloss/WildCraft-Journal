@@ -6,16 +6,16 @@ A full-stack foraging journal built with **React 19**, **Vite**, and **Supabase*
 
 ## 📸 Screenshots
 
-### Journal
-![Journal](WildCraft_Journal/screenshots/journal_carousel_screenshot.png)
+### Existing Journal Entry Carousel
+![Journal Entries](WildCraft_Journal/screenshots/journal_carousel_screenshot.png)
 
 ### Create Journal Entry
 ![Create Entry](WildCraft_Journal/screenshots/new_entry_screenshot.png)
 
-### Edit Journal Entry
+### Edit Existing Journal Entry
 ![Edit Entry](WildCraft_Journal/screenshots/edit_entry_screenshot.png)
 
-### Recipes
+### Recipes Section
 ![Recipes](WildCraft_Journal/screenshots/recipes_screenshot.png)
 
 ---
