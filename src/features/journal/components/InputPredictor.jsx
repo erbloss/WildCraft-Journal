@@ -4,6 +4,7 @@ import { speciesList } from "../../../assets/data/speciesList";
 // For predicting and sugggesting the input for species found when creating new entries
 
 export default function InputPredictor({
+    id,
     value = "",
     onChange = () => { },
     onSelect = () => { }, } = {}) {
@@ -55,6 +56,7 @@ export default function InputPredictor({
     return (
         <div className="predictor">
             <input
+                id={id}
                 type="text"
                 value={value}
                 onChange={handleChange}

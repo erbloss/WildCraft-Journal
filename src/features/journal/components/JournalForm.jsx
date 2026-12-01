@@ -113,21 +113,27 @@ export default function JournalForm({
 
     return (
         <div>
+            <p className="required-note">
+                <small>* required field</small></p>
+
             <form onSubmit={handleSubmit} className="flex-container">
 
                 {/* New form section **************************** */}
                 <div className="flex-section">
 
-                    <label>Species Found*</label>
-                    <InputPredictor
-                        value={species_type === "Other" ?
-                            "Other" : species_found}
-                        onChange={handleSpeciesChange}
-                        onSelect={handleSpeciesSelect}
-                    />
+                    <div className="form-field">
+                        <label htmlFor="species-found">Species Found*</label>
+                        <InputPredictor
+                            id="species-found"
+                            value={species_type === "Other" ?
+                                "Other" : species_found}
+                            onChange={handleSpeciesChange}
+                            onSelect={handleSpeciesSelect}
+                        />
+                    </div>
 
                     {species_type === "Other" && (
-                        <div>
+                        <div className="form-field">
                             <label htmlFor="other-species">
                                 Species (other)*</label>
                             <input
@@ -141,71 +147,93 @@ export default function JournalForm({
                         </div>
                     )}
 
-                    <label>Date Found*</label>
-                    <input
-                        type="date"
-                        value={date}
-                        onChange={(e) => setDateFound(e.target.value)}
-                        required
-                    />
+                    <div className="form-field">
+                        <label htmlFor="date-found">Date Found*</label>
+                        <input
+                            id="date-found"
+                            type="date"
+                            value={date}
+                            onChange={(e) => setDateFound(e.target.value)}
+                            required
+                        />
+                    </div>
                 </div>
 
                 {/* New form section **************************** */}
                 <div className="flex-section">
 
-                    <label>Location</label>
-                    <input
-                        type="text"
-                        placeholder="Park name, city, etc."
-                        value={location_name}
-                        onChange={(e) => setLocationName(e.target.value)}
-                    />
-
-                    <label>Latitude, Longitude <small>(Decimal Degrees)</small>: </label>
-                    <div className="flex-container">
+                    <div className="form-field">
+                        <label htmlFor="location-name">Location</label>
                         <input
-                            type="numeric"
-                            className="lat-long-input"
-                            placeholder="---.--------  latitude"
-                            value={latitude}
-                            onChange={(e) => setLatitude(e.target.value)}
-                        />
-                        <input
-                            type="numeric"
-                            className="lat-long-input"
-                            placeholder="---.--------  longitude"
-                            value={longitude}
-                            onChange={(e) => setLongitude(e.target.value)}
+                            id="location-name"
+                            type="text"
+                            placeholder="Park name, city, etc."
+                            value={location_name}
+                            onChange={(e) => setLocationName(e.target.value)}
                         />
                     </div>
 
-                    <label>Weather</label>
-                    <input
-                        type="text"
-                        placeholder="Rainy, unusually warm, etc."
-                        value={weather}
-                        onChange={(e) => setWeather(e.target.value)}
-                    />
+                    <div className="form-field">
+                        <label htmlFor="latitude">Latitude, Longitude <small>(Decimal Degrees)</small></label>
+                        <div className="lat-long-row">
+                            <input
+                                id="latitude"
+                                type="text"
+                                inputMode="decimal"
+                                aria-label="Latitude"
+                                className="lat-long-input"
+                                placeholder="Latitude, e.g. 40.1546"
+                                value={latitude}
+                                onChange={(e) => setLatitude(e.target.value)}
+                            />
+                            <input
+                                id="longitude"
+                                type="text"
+                                inputMode="decimal"
+                                aria-label="Longitude"
+                                className="lat-long-input"
+                                placeholder="Longitude, e.g. -75.2216"
+                                value={longitude}
+                                onChange={(e) => setLongitude(e.target.value)}
+                            />
+                        </div>
+                    </div>
+
+                    <div className="form-field">
+                        <label htmlFor="weather">Weather</label>
+                        <input
+                            id="weather"
+                            type="text"
+                            placeholder="Rainy, unusually warm, etc."
+                            value={weather}
+                            onChange={(e) => setWeather(e.target.value)}
+                        />
+                    </div>
                 </div>
 
                 {/* New form section ***************************** */}
                 <div className="flex-section">
-                    <label>Notes</label>
-                    <textarea
-                        type="text"
-                        placeholder="Trail name, harvesting details, recipes ..."
-                        rows={5}
-                        value={notes}
-                        onChange={(e) => setNotes(e.target.value)}
-                    />
+                    <div className="form-field">
+                        <label htmlFor="notes">Notes</label>
+                        <textarea
+                            id="notes"
+                            placeholder="Trail name, harvesting details, recipes ..."
+                            rows={5}
+                            value={notes}
+                            onChange={(e) => setNotes(e.target.value)}
+                        />
+                    </div>
 
-                    <label>Image</label>
-                    <input
-                        type="file"
-                        accept="image/*"
-                        onChange={(e) =>
-                            setImageFile(e.target.files[0] ?? null)}
-                    />
+                    <div className="form-field">
+                        <label htmlFor="entry-image">Image</label>
+                        <input
+                            id="entry-image"
+                            type="file"
+                            accept="image/*"
+                            onChange={(e) =>
+                                setImageFile(e.target.files[0] ?? null)}
+                        />
+                    </div>
 
                     <ImageUploadPreview file={image_url} />
 
@@ -228,10 +256,6 @@ export default function JournalForm({
                     </div>
                 </div>
             </form>
-
-            <p style={{ padding: `0 0 0 20px`, color: `white` }}>
-                <small>* required field</small></p>
-
-        </div >
+        </div>
     );
 }

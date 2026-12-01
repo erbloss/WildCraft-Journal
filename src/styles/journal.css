@@ -156,9 +156,28 @@ form {
     display: flex;
 }
 
+/* label sits tight to its field; extra space separates one field from the next */
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+.lat-long-row {
+    display: flex;
+    gap: 10px;
+}
+
 .lat-long-input {
-    width: 45%;
-    height: 35px;
+    flex: 1;
+    min-width: 0;
+}
+
+.required-note {
+    color: white;
+    margin: 10px 0 0 0;
+    text-align: center;
 }
 
 .journal-sort {

@@ -67,6 +67,7 @@ p {
 label {
     font-weight: bold;
     color: white;
+    font-size: 1rem;
 }
 
 /* FORM INPUTS --------------------------- */
@@ -82,10 +83,25 @@ textarea {
     padding: 10px;
     margin: 3px;
     font-family: "Quicksand";
+    /* 16px keeps Quicksand legible and stops iOS from zooming in on focus */
+    font-size: 1rem;
+    font-weight: 500;
+    color: #1f2a1d;
 }
 
-input:hover {
-    background-color: rgba(255, 255, 255, 0.582);
+/* subtle solid tint (not transparency) so the texture never shows behind typed text */
+input:hover,
+select:hover,
+textarea:hover {
+    background-color: #f3f6f1;
+}
+
+/* clear indicator of the active field, especially for keyboard users */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #ca7842;
+    outline-offset: 1px;
 }
 
 input::placeholder {
@@ -226,7 +242,15 @@ button:hover,
     padding: 10px;
     border-radius: 10px;
     min-width: 350px;
-    background-color: rgba(250, 235, 215, 0.226);
+    /* dark, mostly opaque panel so white labels stay readable over the soil texture */
+    background-color: rgba(30, 40, 28, 0.55);
+    backdrop-filter: blur(2px);
+}
+
+/* button rows nested inside a panel shouldn't stack a second dark layer */
+.button-row.flex-section {
+    background-color: transparent;
+    backdrop-filter: none;
 }
 
 .row {
