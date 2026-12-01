@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { getEntries, uploadJournalImage, updateEntry, deleteEntry } from "./journalService";
-import { supabase } from "../../lib/supabase";
+import { getEntries, uploadJournalImages, updateEntry, deleteEntry } from "./journalService";
 import defaultImage from "../../assets/images/leaf.png";
 import JournalForm from "./components/JournalForm";
+import ImageCarousel from "../../components/ui/ImageCarousel";
+import { getEntryImageUrls } from "../../utils/entryImages";
 import PageDivider from "../../assets/images/page_divider2.png";
+import { useToast, useConfirm } from "../../components/ui/useFeedback";
 import "../../styles/journal.css";
 
 /* 
@@ -13,79 +15,50 @@ This is for updating or deleting existing records
 
 export default function EditEntryPage() {
     const [entries, setEntries] = useState([]);
-    const [selectedId, setSelectedId] = useState("");
-    const [entry, setEntry] = useState(null);
+    // id picked from the dropdown; null until the user picks one
+    const [pickedId, setPickedId] = useState(null);
     const [loading, setLoading] = useState(true);
 
     const { id } = useParams();
 
+    // the dropdown choice wins; otherwise use the id from the URL (the dashboard's View / Edit button).
+    // worked out on each render instead of copied into state, so it can't fall out of sync with entries
+    const entry = entries.find((e) => e.id === (pickedId ?? id)) ?? null;
+    const selectedId = entry?.id ?? "";
+
     const navigate = useNavigate();
+    const toast = useToast();
+    const confirm = useConfirm();
 
     // load user's entries
     useEffect(() => {
+        async function loadEntries() {
+            const { data, error } = await getEntries();
+            if (!error) {
+                setEntries(data);
+            }
+            setLoading(false);
+        }
         loadEntries();
     }, []);
 
-    async function loadEntries() {
-        const { data, error } = await getEntries();
-        if (!error) {
-            setEntries(data);
-        }
-        setLoading(false);
-    }
-
-    // handle view/edit button selection from dashboard page here 
-    useEffect(() => {
-        if (!id || entries.length === 0) {
-            return;
-        }
-        const selected = entries.find(
-            entry => entry.id === id
-        );
-
-        if (selected) {
-            setSelectedId(id);
-            setEntry(selected);
-        }
-    }, [id, entries]);
-
-
-    // handle dropdown selection
+    // handle dropdown selection ("" is the placeholder, which clears the form)
     function handleSelect(e) {
-        const selectedId = e.target.value;
-        setSelectedId(selectedId);
-
-        const selected = entries.find(
-            entry => entry.id === selectedId
-        );
-
-        setEntry(selected || null);
+        setPickedId(e.target.value);
     }
 
     // handle updating an existing entry
     async function handleUpdate(formData) {
-        let imageUrl = entry.image_url;
-        if (formData.image_url instanceof File) {
-            const { publicUrl, error } =
-                await uploadJournalImage(formData.image_url, formData.user_id);
+        // upload any newly added images, then combine with the saved ones the user kept
+        const { publicUrls, error: uploadError } =
+            await uploadJournalImages(formData.new_image_files, entry.user_id);
 
-            if (error) {
-                setMessage("Error uploading image. ", error);
-                return;
-            }
-            imageUrl = publicUrl;
+        if (uploadError) {
+            console.error(uploadError);
+            toast("Error uploading image. Please try again.", "error");
+            return;
         }
-
-        // TEST
-        console.log("selected ID: ", selectedId);
-        const { data, err } = await supabase
-            .from("journal_entries")
-            .select("id, user_id")
-            .eq("id", selectedId);
-
-        console.log(data);
-        console.log(err);
-
+        const imageUrls = [...formData.kept_image_urls, ...publicUrls];
 
         const { error } = await updateEntry(selectedId, {
             location_name: formData.location_name,
@@ -95,23 +68,40 @@ export default function EditEntryPage() {
             notes: formData.notes,
             weather: formData.weather,
             species_found: formData.species_found,
-            image_url: imageUrl,
+            image_urls: imageUrls,
+            // first image doubles as the cover shown on journal cards
+            image_url: imageUrls[0] ?? null,
         });
 
-        alert("Entry has been updated");
-        navigate("/dashboard", { replace: true, viewTransition: true });
-    }
-
-    // handle delete 
-    async function handleDelete() {
-        if (!window.confirm("Delete this journal entry?")) {
+        if (error) {
+            console.error(error);
+            toast("Error updating entry. Please try again.", "error");
             return;
         }
 
-        await deleteEntry(selectedId);
-        await loadEntries();
-        setEntry(null);
-        setSelectedId("");
+        toast("Entry has been updated.");
+        navigate("/dashboard", { replace: true, viewTransition: true });
+    }
+
+    // handle delete
+    async function handleDelete() {
+        const confirmed = await confirm({
+            title: "Delete this entry?",
+            message: "This journal entry will be permanently removed.",
+            confirmText: "Delete",
+        });
+        if (!confirmed) {
+            return;
+        }
+
+        const { error } = await deleteEntry(selectedId);
+        if (error) {
+            console.error(error);
+            toast("Error deleting entry. Please try again.", "error");
+            return;
+        }
+
+        toast("Entry deleted.");
         navigate("/dashboard", { replace: true, viewTransition: true });
     }
 
@@ -130,9 +120,10 @@ export default function EditEntryPage() {
                     value={selectedId}
                     onChange={handleSelect}
                     className="entries-dropdown"
+                    disabled={loading}
                 >
                     <option value="">
-                        Select a journal entry
+                        {loading ? "Loading entries..." : "Select a journal entry"}
                     </option>
                     {entries.map(entry => (
                         <option
@@ -149,10 +140,14 @@ export default function EditEntryPage() {
             {entry && (
                 <div className="journal-form">
                     <div className="journal-img-container">
-                        <img
-                            className="journal-img"
-                            src={entry.image_url || defaultImage}
-
+                        {/* key resets the carousel to the cover when a different entry is selected */}
+                        <ImageCarousel
+                            key={entry.id}
+                            images={getEntryImageUrls(entry)}
+                            fallback={defaultImage}
+                            alt={entry.species_found}
+                            className="edit-entry-carousel"
+                            imgClassName="journal-img"
                         />
                     </div>
                     <h2 className="entry-species text-centered green-backer">

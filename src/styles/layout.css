@@ -16,7 +16,7 @@
 }
 
 .left-column-content h2 {
-    color: #CA7842;
+    color: var(--color-accent);
 }
 
 /* small screens: left column takes 25% of the width, page-content takes the remaining 75% */
@@ -124,15 +124,15 @@
 }
 
 .topnav {
-    background-color: #D2DCB6;
+    background-color: var(--color-sage-light);
     overflow: hidden;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: var(--font-body);
     margin: 0;
 }
 
 .topnav a {
     float: right;
-    color: #596556;
+    color: var(--color-sage-darker);
     text-align: center;
     padding: 14px 16px;
     text-decoration: none;
@@ -140,16 +140,16 @@
 }
 
 .topnav a:hover {
-    background-color: #F1F3E0;
+    background-color: var(--color-cream);
 }
 
 .topnav a.active {
-    background-color: #ca7842bd;
+    background-color: var(--color-accent-soft);
     color: white;
 }
 
 .topnav a.active:hover {
-    background-color: #0A400C;
+    background-color: var(--color-forest);
 }
 
 /* hamburger button - only shown on small screens */
@@ -157,7 +157,7 @@
     display: none;
     float: right;
     background: none;
-    color: #596556;
+    color: var(--color-sage-darker);
     min-width: 0;
     margin: 0;
     padding: 10px 16px;
@@ -223,8 +223,8 @@
     align-items: center;
     text-align: center;
     width: 100%;
-    color: #D2DCB6;
-    background-color: #181610;
+    color: var(--color-sage-light);
+    background-color: var(--color-footer);
     position: relative;
     height: 3rem;
     bottom: 0;

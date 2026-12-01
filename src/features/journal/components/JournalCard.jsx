@@ -4,8 +4,14 @@ import { Link } from "react-router-dom";
 import "../../../styles/journal.css";
 
 import defaultImage from "../../../assets/images/leaf.png";
-import locationIcon from "../../../assets/icons/map_ping.svg";
-import foundIcon from "../../../assets/icons/magnifier.svg";
+import { getEntryImageUrls } from "../../../utils/entryImages";
+import ImageCarousel from "../../../components/ui/ImageCarousel";
+
+// capitalizes the first letter of each sentence for display (the saved note is unchanged).
+// skips words like "iPhone" whose second letter is already uppercase.
+function toSentenceCase(text = "") {
+    return text.replace(/(^\s*|[.!?]\s+)([a-z])(?![A-Z])/g, (_, before, letter) => before + letter.toUpperCase());
+}
 
 // index: position in the list, used to stagger the fade-in animation
 export default function JournalCard({ entry, index = 0 }) {
@@ -33,10 +39,11 @@ export default function JournalCard({ entry, index = 0 }) {
         // stagger is capped at 10 so long lists don't wait seconds for the last cards
         <article className="journal-card fade-in-up" style={{ "--i": Math.min(index, 10) }}>
 
-            <img
-                className="journal-card-img"
-                src={entry.image_url || defaultImage}
+            <ImageCarousel
+                images={getEntryImageUrls(entry)}
+                fallback={defaultImage}
                 alt={entry.species_found}
+                imgClassName="journal-card-img"
             />
 
             <div className="journal-card-content">
@@ -59,23 +66,27 @@ export default function JournalCard({ entry, index = 0 }) {
                     tabIndex={isTruncated ? 0 : undefined}
                 >
                     <p ref={notesTextRef} className="journal-card-notes-text">
-                        {entry.notes}
+                        <strong>Notes:</strong>{" "}
+                        {toSentenceCase(entry.notes ?? "")}
                     </p>
                 </div>
 
-                <Link
-                    to={`/edit/${entry.id}`}
-                    viewTransition
-                    className="button journal-card-button"
-                >
-                    View / Edit
-                </Link>
+                {/* pinned to the bottom of the card: button left, created date right */}
+                <div className="journal-card-footer">
+                    <Link
+                        to={`/edit/${entry.id}`}
+                        viewTransition
+                        className="button journal-card-button"
+                    >
+                        View / Edit
+                    </Link>
 
-                <p className="text-right">
-                    <small>Entry created{" "}
-                        {new Date(entry.created_at).toLocaleDateString()}
-                    </small>
-                </p>
+                    <p className="journal-card-created">
+                        <small>Entry created{" "}
+                            {new Date(entry.created_at).toLocaleDateString()}
+                        </small>
+                    </p>
+                </div>
 
             </div>
 

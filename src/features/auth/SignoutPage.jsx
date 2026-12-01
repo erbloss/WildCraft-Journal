@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { signOut } from "./authService.js";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { useToast } from "../../components/ui/useFeedback";
 
 export default function SignoutPage() {
+    const toast = useToast();
     const [message, setMessage] = useState("");
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
@@ -19,7 +21,7 @@ export default function SignoutPage() {
         if (error) {
             setMessage(`Error: ${error.message}`);
         } else {
-            alert("Successfully Signed Out");
+            toast("Successfully signed out.");
 
             // go to login page upon successful submission
             navigate("/login", { replace: true, viewTransition: true });

@@ -113,7 +113,7 @@ export default function RecipeForm({
                             <button
                                 type="button"
                                 onClick={onDelete}
-                                className="delete-btn"
+                                className="delete-btn button-secondary"
                             > Delete Recipe
                             </button>
                         )}

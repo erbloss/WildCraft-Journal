@@ -22,14 +22,6 @@ export async function getUserID() {
     return user_id;
 };
 
-export async function getEntry(id) {
-    const { data: { user } } = await supabase.auth.getUser();
-    const { data, error } = await supabase
-        .from("journal_entries")
-        .getEntry();
-    return { data, error };
-};
-
 export async function getEntries() {
     const { data, error } = await supabase
         .from("journal_entries")
@@ -39,24 +31,22 @@ export async function getEntries() {
 }
 
 export async function updateEntry(entryID, entryData) {
-    console.log("entryId:", entryID);
-    console.log("entryData:", entryData);
     const { data, error } = await supabase
         .from("journal_entries")
         .update(entryData)
         .eq("id", entryID)
         .select();
 
-    console.log("DATA: ", data);
-
     return { data, error };
 }
 
-export async function deleteEntry(userId) {
+export async function deleteEntry(entryID) {
     const { error } = await supabase
         .from("journal_entries")
         .delete()
-        .eq("id", userId);
+        .eq("id", entryID);
+
+    return { error };
 }
 
 // function to properly format and upload images to supabase
@@ -68,7 +58,8 @@ export async function uploadJournalImage(file, userId) {
         };
     }
     const fileExt = file.name.split(".").pop();
-    const fileName = `${userId}/${Date.now()}.${fileExt}`;
+    // random suffix so several images uploaded in the same millisecond don't collide
+    const fileName = `${userId}/${Date.now()}-${crypto.randomUUID()}.${fileExt}`;
 
     const { error: uploadError } = await supabase.storage
         .from("journal-images").upload(fileName, file);
@@ -88,4 +79,18 @@ export async function uploadJournalImage(file, userId) {
         publicUrl: data.publicUrl,
         error: null,
     };
+}
+
+// upload several images at once; returns their public URLs in the same order
+export async function uploadJournalImages(files, userId) {
+    const results = await Promise.all(
+        files.map((file) => uploadJournalImage(file, userId))
+    );
+
+    const failed = results.find((result) => result.error);
+    if (failed) {
+        return { publicUrls: [], error: failed.error };
+    }
+
+    return { publicUrls: results.map((result) => result.publicUrl), error: null };
 }

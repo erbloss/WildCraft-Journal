@@ -1,9 +1,12 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import ImageUploadPreview from "../../../utils/ImageUploadPreview";
+import { getEntryImageUrls } from "../../../utils/entryImages";
 import InputPredictor from "./InputPredictor";
 import "../../../styles/journal.css";
 
 // This file is responsible for displaying fields and validating input. It then returns the form data.
+
+const MAX_IMAGES = 5;
 
 export default function JournalForm({
     initialData = null,
@@ -24,25 +27,77 @@ export default function JournalForm({
     const [longitude, setLongitude] = useState("");
     const [weather, setWeather] = useState("");
     const [notes, setNotes] = useState("");
-    const [image_url, setImageFile] = useState(null);
+    // every image in the form, in display order (first one is the cover):
+    //   saved image:  { id, src }          - src is its public URL
+    //   new image:    { id, src, file }    - src is an object URL for previewing the File
+    const [images, setImages] = useState([]);
+    const [imageMessage, setImageMessage] = useState("");
 
     const [message, setMessage] = useState("");
 
-    // fill form if in edit mode for existing entry
-    useEffect(() => {
-        if (initialData) {
-            setSpeciesFound(initialData.species_found || "");
-            setDateFound(initialData.date ?
-                initialData.date.split("T")[0]
-                : "");
-            setLocationName(initialData.location_name || "");
-            setLatitude(initialData.latitude || "");
-            setLongitude(initialData.longitude || "");
-            setNotes(initialData.notes || "");
-            setWeather(initialData.weather || "");
-            setSpeciesType(initialData.species_type || "");
+    // fill form if in edit mode for existing entry (re-fills whenever a different entry is passed in).
+    // done during render rather than in an effect, the same way RecipeForm does it
+    const [loadedData, setLoadedData] = useState(null);
+    if (initialData && initialData !== loadedData) {
+        setLoadedData(initialData);
+        setSpeciesFound(initialData.species_found || "");
+        setDateFound(initialData.date ?
+            initialData.date.split("T")[0]
+            : "");
+        setLocationName(initialData.location_name || "");
+        setLatitude(initialData.latitude || "");
+        setLongitude(initialData.longitude || "");
+        setNotes(initialData.notes || "");
+        setWeather(initialData.weather || "");
+        setSpeciesType(initialData.species_type || "");
+        setImages(getEntryImageUrls(initialData).map((url) => ({ id: url, src: url })));
+        setImageMessage("");
+    }
+
+    // add newly chosen files, keeping only images and never going over MAX_IMAGES
+    function handleImageSelect(e) {
+        const chosen = Array.from(e.target.files ?? []);
+        // clear the input so choosing the same file again still triggers onChange
+        e.target.value = "";
+
+        const validImages = chosen.filter((file) => file.type.startsWith("image/"));
+        const openSlots = MAX_IMAGES - images.length;
+        const toAdd = validImages.slice(0, Math.max(openSlots, 0));
+
+        const problems = [];
+        if (validImages.length < chosen.length) {
+            problems.push("Only image files can be added.");
         }
-    }, [initialData]);
+        if (validImages.length > toAdd.length) {
+            problems.push(`You can add up to ${MAX_IMAGES} images per entry.`);
+        }
+        setImageMessage(problems.join(" "));
+
+        const newImages = toAdd.map((file) => ({
+            id: crypto.randomUUID(),
+            src: URL.createObjectURL(file),
+            file,
+        }));
+        setImages((current) => [...current, ...newImages]);
+    }
+
+    function handleImageRemove(id) {
+        const removed = images.find((image) => image.id === id);
+        if (removed?.file) {
+            URL.revokeObjectURL(removed.src);
+        }
+        setImages((current) => current.filter((image) => image.id !== id));
+        setImageMessage("");
+    }
+
+    // the cover is always the first image, so move the chosen one to the front
+    function handleSetCover(id) {
+        setImages((current) => {
+            const chosen = current.find((image) => image.id === id);
+            if (!chosen) return current;
+            return [chosen, ...current.filter((image) => image.id !== id)];
+        });
+    }
 
 
     function handleSpeciesChange(text) {
@@ -86,14 +141,13 @@ export default function JournalForm({
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        // validate latitude and longitude
+        // validate latitude and longitude (the message shows above the buttons)
+        setMessage("");
         if (!isDecimalDegree(latitude)) {
-            setMessage("Invalid latitude value.");
-            return alert("Invalid latitude value");
+            return setMessage("Invalid latitude value. Use decimal degrees, e.g. 44.4759");
         }
         if (!isDecimalDegree(longitude)) {
-            setMessage("Invalid longitude value.");
-            return alert("Invalid longitude value.");
+            return setMessage("Invalid longitude value. Use decimal degrees, e.g. -73.2121");
         }
         // return form data
         await onSubmit({
@@ -106,7 +160,9 @@ export default function JournalForm({
             longitude,
             weather,
             notes,
-            image_url,
+            // saved images the user kept, and new files still to upload
+            kept_image_urls: images.filter((image) => !image.file).map((image) => image.src),
+            new_image_files: images.filter((image) => image.file).map((image) => image.file),
         })
     }
 
@@ -225,17 +281,32 @@ export default function JournalForm({
                     </div>
 
                     <div className="form-field">
-                        <label htmlFor="entry-image">Image</label>
+                        <label htmlFor="entry-image">
+                            Images <small>({images.length} of {MAX_IMAGES})</small>
+                        </label>
                         <input
                             id="entry-image"
                             type="file"
                             accept="image/*"
-                            onChange={(e) =>
-                                setImageFile(e.target.files[0] ?? null)}
+                            multiple
+                            disabled={images.length >= MAX_IMAGES}
+                            onChange={handleImageSelect}
                         />
+                        {imageMessage && (
+                            <p className="form-message" role="alert">
+                                <small>{imageMessage}</small></p>
+                        )}
                     </div>
 
-                    <ImageUploadPreview file={image_url} />
+                    <ImageUploadPreview
+                        images={images}
+                        onRemove={handleImageRemove}
+                        onSetCover={handleSetCover}
+                    />
+
+                    {message && (
+                        <p className="form-message" role="alert">{message}</p>
+                    )}
 
                     <div className="button-row flex-section">
                         <button
@@ -249,7 +320,7 @@ export default function JournalForm({
                             <button
                                 type="button"
                                 onClick={onDelete}
-                                className="delete-btn"
+                                className="delete-btn button-secondary"
                             > Delete Entry
                             </button>
                         )}

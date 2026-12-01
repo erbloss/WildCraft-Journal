@@ -4,11 +4,11 @@
 /* the toggle button and +/− icon inherit this color */
 .new-recipe-container h2 {
     color: white;
-    font-family: "Quicksand";
+    font-family: var(--font-body);
 }
 
 .new-recipe-container h2:hover {
-    color: #F1F3E0;
+    color: var(--color-cream);
 }
 
 .collapse-toggle {
@@ -55,13 +55,13 @@
     width: 100%;
     border-collapse: collapse;
     background-color: rgba(255, 255, 255, 0.85);
-    border-radius: 10px;
+    border-radius: var(--radius-lg);
     overflow: hidden;
-    font-family: "Quicksand", 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: var(--font-body);
 }
 
 .recipe-table th {
-    background-color: #778873;
+    background-color: var(--color-sage-dark);
     color: white;
     text-align: left;
     padding: 10px 12px;
@@ -69,17 +69,17 @@
 
 .recipe-table td {
     padding: 10px 12px;
-    border-top: 1px solid #D2DCB6;
+    border-top: 1px solid var(--color-sage-light);
     vertical-align: top;
-    color: #0A400C;
+    color: var(--color-forest);
 }
 
 .recipe-table tbody tr:hover {
-    background-color: #F1F3E0;
+    background-color: var(--color-cream);
 }
 
 .recipe-table a {
-    color: #CA7842;
+    color: var(--color-accent);
 }
 
 .recipe-title {
@@ -90,7 +90,7 @@
     text-align: center;
     font-size: 1.2em;
     font-weight: bold;
-    color: #0A400C;
+    color: var(--color-forest);
 }
 
 .recipe-date {
@@ -107,7 +107,7 @@
 /* matches the table's background while recipes load */
 .recipe-skeleton {
     background-color: rgba(255, 255, 255, 0.85);
-    border-radius: 10px;
+    border-radius: var(--radius-lg);
     padding: 6px 12px;
 }
 
@@ -115,7 +115,7 @@
     display: flex;
     gap: 16px;
     padding: 6px 0;
-    border-top: 1px solid #D2DCB6;
+    border-top: 1px solid var(--color-sage-light);
 }
 
 .recipe-skeleton-row:first-child {

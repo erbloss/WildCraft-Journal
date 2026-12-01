@@ -55,7 +55,12 @@ export default function Facts() {
                     <h3 className="fact-name">{fact.commonName}</h3>
                     <p className="fact-scientific"><em>{fact.scientificName}</em></p>
                     <p>{fact.summary}</p>
-                    <a href={fact.wikipediaUrl} target="_blank" rel="noreferrer">
+                    <a
+                        className="button fact-link"
+                        href={fact.wikipediaUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                    >
                         More info ≫
                     </a>
                 </div>

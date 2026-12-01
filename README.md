@@ -88,7 +88,7 @@ In your Supabase project, create the following:
 
 | Table | Columns used by the app |
 | --- | --- |
-| `journal_entries` | `id`, `user_id`, `species_found`, `species_type`, `date`, `location_name`, `latitude`, `longitude`, `weather`, `notes`, `image_url`, `created_at` |
+| `journal_entries` | `id`, `user_id`, `species_found`, `species_type`, `date`, `location_name`, `latitude`, `longitude`, `weather`, `notes`, `image_url`, `image_urls` (text[]), `created_at` |
 | `recipes` | `id`, `user_id`, `title`, `url`, `have_made`, `notes`, `created_at` |
 
 **Storage bucket:** `journal-images`. It must be public, because the app shows photos by their public URL. Images are saved under `<user_id>/<timestamp>.<ext>`.

@@ -1,53 +1,58 @@
-import React, { useEffect, useState } from "react";
+// Displays a grid of image previews. The first image is the cover;
+// clicking any other preview makes it the cover. Each preview can also be removed.
+// images: [{ id, src }]  - src can be a saved image URL or an object URL for a newly selected file
 
-// Validates an image file and displays a preview
-
-export default function ImageUploadPreview({ file }) {
-    const [previewSource, setPreviewSource] = useState(null);
-    const [error, setError] = useState("");
-
-    // handles file selection
-    useEffect(() => {
-        if (!file) {
-            setError("");
-            setPreviewSource(null);
-            return;
-        }
-
-        // validate file type
-        if (!file.type.startsWith("image/")) {
-            setError("Please select a valid image file");
-            setPreviewSource(null);
-            return;
-        }
-
-        // clear previous errors
-        setError("");
-
-        // create preview as URL object
-        const objectURL = URL.createObjectURL(file);
-        setPreviewSource(objectURL);
-
-        // release object URL when file changes
-        return () => URL.revokeObjectURL(objectURL);
-    }, [file]);
-
+export default function ImageUploadPreview({ images = [], onRemove, onSetCover }) {
+    if (images.length === 0) {
+        return null;
+    }
 
     return (
         <div>
-
-            {error && <p style={{ color: "red" }}>{error}</p>}
-
-            {previewSource && (
-                <div className="">
-                    <label>Preview:</label>
-                    <img
-                        src={previewSource}
-                        alt="Uploaded image preview"
-                        className="preview-img"
-                    />
-                </div>
+            <label>Preview:</label>
+            {images.length > 1 && (
+                <p className="form-message">
+                    <small>Click an image to make it the cover.</small></p>
             )}
+            <div className="image-preview-grid">
+                {images.map((image, index) => {
+                    const isCover = index === 0;
+                    return (
+                        <div
+                            className={`image-preview-item ${isCover ? "is-cover" : ""}`}
+                            key={image.id}
+                        >
+                            <button
+                                type="button"
+                                className="image-preview-select"
+                                onClick={() => onSetCover(image.id)}
+                                disabled={isCover}
+                                aria-label={isCover
+                                    ? `Image ${index + 1} (cover)`
+                                    : `Make image ${index + 1} the cover`}
+                                title={isCover ? "Cover image" : "Make cover"}
+                            >
+                                <img
+                                    src={image.src}
+                                    alt=""
+                                    className="image-preview-thumb"
+                                />
+                            </button>
+                            {isCover && (
+                                <span className="image-preview-cover">Cover</span>
+                            )}
+                            <button
+                                type="button"
+                                className="image-preview-remove"
+                                onClick={() => onRemove(image.id)}
+                                aria-label={`Remove image ${index + 1}`}
+                            >
+                                ×
+                            </button>
+                        </div>
+                    );
+                })}
+            </div>
         </div>
-    )
+    );
 }

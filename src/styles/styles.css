@@ -2,26 +2,49 @@
    Feature-specific styles live in their own files:
    journal.css, recipes.css, filler_content.css, layout.css, animations.css */
 
-/* COLOR PALETTE (reference only) -------- */
-.color-palette {
-    color: antiquewhite;
-    color: #F1F3E0;
-    color: #D2DCB6;
-    color: #A1BC98;
-    color: #778873;
-    color: #0A400C;
-    color: #CA7842;
+/* DESIGN TOKENS -------------------------
+   Every color, corner size and font in the app comes from here.
+   Change a value once and it updates everywhere. */
+:root {
+    /* palette, lightest to darkest */
+    --color-cream: #F1F3E0;
+    --color-sage-light: #D2DCB6;
+    --color-sage-pale: #C0DEB6;
+    --color-sage: #A1BC98;
+    --color-sage-dark: #778873;
+    --color-sage-darker: #596556;
+    --color-forest: #0A400C;
+    --color-forest-dark: #031804;
+
+    /* accent (primary buttons, focus rings, links) */
+    --color-accent: #CA7842;
+    --color-accent-soft: #CA7842BD;
+
+    /* supporting colors */
+    --color-text-input: #1F2A1D;
+    --color-input-hover: #F3F6F1;
+    --color-skeleton: #E6E9DC;
+    --color-footer: #181610;
+    --color-error: #AC0202;
+
+    /* corners: small for controls, large for cards and panels */
+    --radius-sm: 8px;
+    --radius-lg: 12px;
+
+    /* fonts: Amarante for headings, Quicksand for everything else */
+    --font-heading: "Amarante", serif;
+    --font-body: "Quicksand", sans-serif;
 }
 
 /* FONTS --------------------------------- */
 .amarante-regular {
-    font-family: "Amarante", serif;
+    font-family: var(--font-heading);
     font-weight: 400;
     font-style: normal;
 }
 
 .quicksand {
-    font-family: "Quicksand", sans-serif;
+    font-family: var(--font-body);
     font-optical-sizing: auto;
     font-weight: normal;
     font-style: normal;
@@ -36,13 +59,14 @@ body,
 }
 
 body {
-    background-color: #A1BC98;
-    color: #0A400C;
+    background-color: var(--color-sage);
+    color: var(--color-forest);
+    font-family: var(--font-body);
 }
 
 /* TYPOGRAPHY ---------------------------- */
 h1 {
-    font-family: "Amarante";
+    font-family: var(--font-heading);
     color: white;
     font-size: 40px;
     letter-spacing: 5px;
@@ -51,17 +75,13 @@ h1 {
 }
 
 h2 {
-    font-family: "Amarante";
+    font-family: var(--font-heading);
     color: white;
 }
 
 h3 {
-    font-family: "Quicksand";
-    color: #c0deb6;
-}
-
-p {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: var(--font-body);
+    color: var(--color-sage-pale);
 }
 
 label {
@@ -77,50 +97,56 @@ textarea {
     width: 100%;
     resize: none;
     box-sizing: border-box;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     border: none;
     background-color: white;
     padding: 10px;
     margin: 3px;
-    font-family: "Quicksand";
+    font-family: var(--font-body);
     /* 16px keeps Quicksand legible and stops iOS from zooming in on focus */
     font-size: 1rem;
     font-weight: 500;
-    color: #1f2a1d;
+    color: var(--color-text-input);
 }
 
 /* subtle solid tint (not transparency) so the texture never shows behind typed text */
 input:hover,
 select:hover,
 textarea:hover {
-    background-color: #f3f6f1;
+    background-color: var(--color-input-hover);
 }
 
 /* clear indicator of the active field, especially for keyboard users */
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-    outline: 3px solid #ca7842;
+    outline: 3px solid var(--color-accent);
     outline-offset: 1px;
 }
 
 input::placeholder {
-    color: #596556;
-    font-family: "Quicksand";
+    color: var(--color-sage-darker);
+    font-family: var(--font-body);
 }
 
+/* matches .button-secondary (see BUTTONS below) */
 input::file-selector-button {
-    background-color: #778873;
+    background-color: var(--color-sage-dark);
     color: white;
     border: none;
-    padding: 5px;
-    margin: 5px;
-    border-radius: 8px;
-    width: 25%;
+    /* size to the label text instead of a fixed share of the input */
+    width: auto;
+    white-space: nowrap;
+    padding: 8px 16px;
+    margin: 5px 10px 5px 5px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-weight: 600;
+    cursor: pointer;
 }
 
 input::file-selector-button:hover {
-    background-color: #596556;
+    background-color: var(--color-sage-darker);
 }
 
 .bordered-form {
@@ -139,9 +165,9 @@ input::file-selector-button:hover {
 }
 
 .alert {
-    color: rgb(172, 2, 2);
+    color: var(--color-error);
     font-weight: bold;
-    font-family: "Quickssand";
+    font-family: var(--font-body);
     text-transform: uppercase;
 }
 
@@ -151,39 +177,57 @@ ul {
     padding: 0;
     margin: 5px 0;
     border: 1px solid #ccc;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     background: #fff;
 }
 
 li {
     cursor: pointer;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
 }
 
-/* BUTTONS ------------------------------- */
+/* BUTTONS -------------------------------
+   Two button styles:
+   - primary (default): orange, for the main action, e.g. Save or Sign In
+   - .button-secondary: sage green, for supporting actions, e.g. Delete or Choose Files
+   Icon, carousel and thumbnail buttons override these with their own small styles. */
 button,
 .button {
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     border: none;
-    background-color: #ca7842bd;
+    background-color: var(--color-accent-soft);
 
     min-width: 100px;
     margin: 5px;
     padding: 10px;
 
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: var(--font-body);
     color: white;
     font-size: larger;
-    font-weight: bold;
-    font-weight: 450;
+    font-weight: 600;
     text-transform: capitalize;
     letter-spacing: normal;
     text-align: center;
+    cursor: pointer;
 }
 
 button:hover,
 .button:hover {
-    background-color: #031804;
+    background-color: var(--color-forest-dark);
+}
+
+/* links styled as buttons (e.g. <Link className="button">) shouldn't look like underlined text */
+a.button {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.button-secondary {
+    background-color: var(--color-sage-dark);
+}
+
+.button-secondary:hover {
+    background-color: var(--color-sage-darker);
 }
 
 .button-row {
@@ -206,7 +250,7 @@ button:hover,
     min-width: 0;
     line-height: 0;
     cursor: pointer;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
 }
 
 .icon-button img {
@@ -215,7 +259,7 @@ button:hover,
 }
 
 .icon-button:hover {
-    background-color: #D2DCB6;
+    background-color: var(--color-sage-light);
 }
 
 /* LAYOUT -------------------------------- */
@@ -240,7 +284,7 @@ button:hover,
     flex-direction: column;
     gap: 10px;
     padding: 10px;
-    border-radius: 10px;
+    border-radius: var(--radius-lg);
     min-width: 350px;
     /* dark, mostly opaque panel so white labels stay readable over the soil texture */
     background-color: rgba(30, 40, 28, 0.55);
@@ -268,19 +312,19 @@ button:hover,
 
 /* BACKGROUNDS --------------------------- */
 .orange-backer {
-    background-color: #ca7842bd;
-    border-radius: 10px;
+    background-color: var(--color-accent-soft);
+    border-radius: var(--radius-lg);
     padding: 20px;
 }
 
 .white-backer {
     background-color: white;
-    border-radius: 10px;
+    border-radius: var(--radius-lg);
     padding: 20px;
 }
 
 .green-backer {
-    background-color: #778873;
+    background-color: var(--color-sage-dark);
 }
 
 /* PAGE DIVIDER -------------------------- */
@@ -301,7 +345,7 @@ button:hover,
 
 .text-right {
     text-align: right;
-    color: #778873;
+    color: var(--color-sage-dark);
 }
 
 .text-capitalized {

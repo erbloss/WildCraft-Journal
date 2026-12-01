@@ -1,23 +1,26 @@
 import { useNavigate } from "react-router-dom";
-import { createEntry, getUserID, uploadJournalImage } from "./journalService";
+import { createEntry, getUserID, uploadJournalImages } from "./journalService";
 import PageDivider from "../../assets/images/page_divider2.png";
 import JournalForm from "./components/JournalForm";
+import { useToast } from "../../components/ui/useFeedback";
 
 // Used to upload images and inserts a new record/entry into Supabase
 
 export default function CreateEntryPage() {
     const navigate = useNavigate();
+    const toast = useToast();
 
     // handle the submit button being clicked.  
     async function handleCreate(formData) {
         const user_id = await getUserID();
 
-        // convert image file
-        const { publicUrl, error } =
-            await uploadJournalImage(formData.image_url, user_id);
+        // upload image files (up to 5)
+        const { publicUrls, error } =
+            await uploadJournalImages(formData.new_image_files, user_id);
 
         if (error) {
             console.error(error);
+            toast("Error uploading image. Please try again.", "error");
             return;
         }
 
@@ -31,15 +34,18 @@ export default function CreateEntryPage() {
                 notes: formData.notes,
                 weather: formData.weather,
                 species_found: formData.species_found,
-                image_url: publicUrl,
+                image_urls: publicUrls,
+                // first image doubles as the cover shown on journal cards
+                image_url: publicUrls[0] ?? null,
             });
 
         if (insertError) {
             console.error(insertError);
+            toast("Error saving entry. Please try again.", "error");
             return;
         }
 
-        alert("Journal Entry Created!");
+        toast("Journal entry created!");
 
         // go to dashboard of entries upon successful submission
         navigate("/dashboard", { replace: true, viewTransition: true });

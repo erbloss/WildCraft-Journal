@@ -4,8 +4,10 @@ import { Link, useNavigate } from "react-router-dom";
 
 import Navbar from "../../components/layout/Navbar.jsx";
 import Footer from "../../components/layout/Footer.jsx";
+import { useToast } from "../../components/ui/useFeedback";
 
 export default function LoginPage() {
+    const toast = useToast();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [message, setMessage] = useState("");
@@ -24,7 +26,7 @@ export default function LoginPage() {
         if (error) {
             setMessage(`Error: ${error.message}`);
         } else {
-            alert("Signed in successfully!");
+            toast("Signed in successfully!");
 
             // go to dashboard of entries upon successful submission
             navigate("/", { replace: true, viewTransition: true });

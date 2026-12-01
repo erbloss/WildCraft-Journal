@@ -8,6 +8,7 @@ import {
 import "./styles/styles.css";
 import "./styles/animations.css";
 
+import { FeedbackProvider } from "./components/ui/Feedback";
 import PageContainer from "./components/layout/PageContainer";
 import NotFoundPage from "./components/ui/NotFoundPage";
 import ProtectedRoute from "./features/auth/ProtectedRoute";
@@ -25,10 +26,17 @@ import Recipes from "../src/features/recipes/Recipes"
 const router = createBrowserRouter([
     {
         element: <PageContainer />,
-        children: [{
-            path: "/",
-            element: <HomePage />,
-        }]
+        children: [
+            {
+                path: "/",
+                element: <HomePage />,
+            },
+            // any URL that doesn't match a route above or below
+            {
+                path: "*",
+                element: <NotFoundPage />,
+            },
+        ]
     },
 
     {
@@ -84,6 +92,9 @@ const router = createBrowserRouter([
 
 ReactDOM.createRoot(document.getElementById("root")).render(
     <React.StrictMode>
-        <RouterProvider router={router} />
+        {/* outside the router so toasts stay on screen across page changes */}
+        <FeedbackProvider>
+            <RouterProvider router={router} />
+        </FeedbackProvider>
     </React.StrictMode>
 );

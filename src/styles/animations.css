@@ -39,8 +39,8 @@ Every animation here is switched off for users who have "reduce motion" turned o
 
 .skeleton {
     display: block;
-    border-radius: 6px;
-    background: linear-gradient(90deg, #e6e9dc 25%, #F1F3E0 50%, #e6e9dc 75%);
+    border-radius: var(--radius-sm);
+    background: linear-gradient(90deg, var(--color-skeleton) 25%, var(--color-cream) 50%, var(--color-skeleton) 75%);
     background-size: 200% 100%;
     animation: skeleton-shimmer 1.4s ease-in-out infinite;
 }
@@ -81,12 +81,12 @@ Every animation here is switched off for users who have "reduce motion" turned o
 @keyframes row-added {
     from {
         opacity: 0;
-        background-color: #D2DCB6;
+        background-color: var(--color-sage-light);
     }
 
     30% {
         opacity: 1;
-        background-color: #D2DCB6;
+        background-color: var(--color-sage-light);
     }
 
     to {

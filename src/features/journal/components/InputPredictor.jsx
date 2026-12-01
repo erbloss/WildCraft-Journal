@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { speciesList } from "../../../assets/data/speciesList";
 
 // For predicting and sugggesting the input for species found when creating new entries

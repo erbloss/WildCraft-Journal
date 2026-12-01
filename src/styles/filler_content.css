@@ -19,6 +19,12 @@
     margin: 0;
 }
 
+/* link styled with the global .button class; drop the underline so it reads as a button */
+.fact-link {
+    display: inline-block;
+    text-decoration: none;
+}
+
 .weather-sky {
     display: flex;
     align-items: center;
@@ -52,7 +58,7 @@
     flex-direction: column;
     text-align: left;
     line-height: 1.2;
-    color: #778873;
+    color: var(--color-forest);
 }
 
 .weather-location-text small {
@@ -84,17 +90,17 @@
     width: 100%;
     height: 140px;
     object-fit: cover;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     margin-bottom: 10px;
 }
 
 .fact-name {
     text-transform: capitalize;
     margin-bottom: 0;
-    color: #596556;
+    color: var(--color-forest);
 }
 
 .fact-scientific {
     margin-top: 0;
-    color: #596556;
+    color: var(--color-sage-darker);
 }

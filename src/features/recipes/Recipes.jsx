@@ -3,6 +3,7 @@ import "../../styles/recipes.css";
 import RecipeForm from "./components/RecipeForm";
 import { createRecipe, getRecipes, deleteRecipe } from "./recipeService";
 import Skeleton, { SkeletonGroup } from "../../components/ui/Skeleton";
+import { useConfirm } from "../../components/ui/useFeedback";
 import PageDivider from "../../assets/images/page_divider2.png";
 import trashIcon from "../../assets/icons/trashcan.png";
 
@@ -42,6 +43,7 @@ function formatDate(timestamp) {
 }
 
 export default function Recipes() {
+    const confirm = useConfirm();
 
     // controls whether the new recipe form is expanded or collapsed (collapsed by default)
     const [formOpen, setFormOpen] = useState(false);
@@ -81,7 +83,12 @@ export default function Recipes() {
 
     // handle the trashcan button in a recipe row
     async function handleDeleteRecipe(recipe) {
-        if (!window.confirm(`Delete "${recipe.title}"?`)) {
+        const confirmed = await confirm({
+            title: "Delete this recipe?",
+            message: `"${recipe.title}" will be permanently removed.`,
+            confirmText: "Delete",
+        });
+        if (!confirmed) {
             return;
         }
         setDeleteError("");
