@@ -147,7 +147,7 @@ export default function Weather() {
             )}
 
             {!loading && !error && !location && (
-                <p>Enter a city to see today's weather.</p>
+                <p>Enter a zip code to see today's weather.</p>
             )}
         </div>
     )

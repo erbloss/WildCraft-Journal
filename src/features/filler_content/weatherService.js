@@ -21,7 +21,9 @@ const FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
 // look up coordinates for a city name
 export async function getCoordinates(city) {
     try {
-        const params = new URLSearchParams({ name: city, count: 1 });
+        // limit results to the US so zip codes aren't matched to postal codes in other countries
+        // (e.g. 19002 is both Ambler, PA and Guadalajara, Spain)
+        const params = new URLSearchParams({ name: city, count: 1, countryCode: "US" });
         const response = await fetch(`${GEOCODING_URL}?${params}`);
         if (!response.ok) {
             return { data: null, error: "Unable to look up location." };

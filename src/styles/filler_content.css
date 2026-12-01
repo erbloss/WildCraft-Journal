@@ -52,7 +52,7 @@
     flex-direction: column;
     text-align: left;
     line-height: 1.2;
-    color: #A1BC98;
+    color: #778873;
 }
 
 .weather-location-text small {
@@ -74,7 +74,7 @@
     }
 
     /* loading skeleton: keep its text lines full width once stacked under the circle */
-    .weather-location > div {
+    .weather-location>div {
         align-self: stretch;
     }
 }
@@ -91,6 +91,7 @@
 .fact-name {
     text-transform: capitalize;
     margin-bottom: 0;
+    color: #596556;
 }
 
 .fact-scientific {
