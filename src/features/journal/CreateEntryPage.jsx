@@ -48,9 +48,10 @@ export default function CreateEntryPage() {
 
     return (
         <div className="container-centered">
-            <h1>Log a New Journal Entry</h1>
+
 
             <div className="page-divider-container">
+                <h1>Log a New Journal Entry</h1>
                 <img
                     src={PageDivider}
                     alt="decorative page divider"
