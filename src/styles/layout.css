@@ -54,6 +54,9 @@
     background-image: url('../assets/textures/Texturelabs_Atmosphere_207XL.jpg');
     background-size: cover;
     background-position: center;
+    /* sized to the viewport instead of this element, so the texture doesn't zoom in
+       when the page gets taller (e.g. when the edit form slides open) */
+    background-attachment: fixed;
     box-sizing: border-box;
     padding: .5rem;
     /* column flex so background-wrap can grow to fill the stretched height */

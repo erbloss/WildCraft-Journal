@@ -59,17 +59,7 @@ export default function JournalCard({ entry, index = 0 }) {
                     <strong> Location:</strong>{" "}
                     {entry.location_name}
                 </p>
-                <div
-                    ref={notesBoxRef}
-                    className={`journal-card-notes ${isTruncated ? "is-truncated" : ""}`}
-                    // focusable only when truncated, so keyboard users can reveal the full note too
-                    tabIndex={isTruncated ? 0 : undefined}
-                >
-                    <p ref={notesTextRef} className="journal-card-notes-text">
-                        <strong>Notes:</strong>{" "}
-                        {toSentenceCase(entry.notes ?? "")}
-                    </p>
-                </div>
+
 
                 {/* pinned to the bottom of the card: button left, created date right */}
                 <div className="journal-card-footer">

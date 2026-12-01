@@ -1,18 +1,24 @@
 .journal-card {
     flex: 0 0 min(80vw, 320px);
-    background: rgb(255, 255, 255);
+    /* same dark panel as the entry detail card on the edit page */
+    background: var(--color-panel);
+    backdrop-filter: blur(2px);
+    color: white;
     border-radius: var(--radius-lg);
     overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+    box-shadow: var(--shadow-card);
     transition: transform .2s;
     margin: 0px 10px;
     /* column layout lets the content area fill the card so the footer can sit at the bottom */
     display: flex;
     flex-direction: column;
+    min-height: 480px;
 }
 
-.journal-card h2 {
-    color: var(--color-sage);
+/* title and field labels match the entry detail card */
+.journal-card h2,
+.journal-card-content strong {
+    color: var(--color-sage-light);
 }
 
 .journal-card:hover {
@@ -31,21 +37,127 @@
     position: relative;
 }
 
-/* edit page: fixed-size frame so the arrows don't jump when images have different shapes */
-.edit-entry-carousel {
-    width: min(600px, 90%);
-    height: 400px;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
+/* edit page: carousel fills the card's left column, so the arrows don't jump
+   when images have different shapes */
+.entry-detail-carousel {
+    width: 100%;
+    height: 100%;
 }
 
-.edit-entry-carousel .journal-img {
+.entry-detail-carousel .journal-img {
     width: 100%;
     height: 100%;
     max-width: none;
     max-height: none;
+    border-radius: 0;
     object-fit: cover;
     display: block;
+}
+
+/* ENTRY DETAIL CARD (edit page, view mode) */
+.entry-detail-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    width: min(960px, calc(100% - 40px));
+    min-height: 380px;
+    margin: 10px auto;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    /* same dark panel as the form sections, so view and edit modes match */
+    background-color: var(--color-panel);
+    backdrop-filter: blur(2px);
+    box-shadow: var(--shadow-card);
+    color: white;
+}
+
+.entry-detail-media {
+    min-height: 300px;
+}
+
+.entry-detail-info {
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.entry-detail-info .entry-species {
+    margin: 0;
+    padding: 0;
+    color: var(--color-sage-light);
+}
+
+.entry-detail-list {
+    margin: 0;
+    display: grid;
+    gap: 0.5rem;
+}
+
+/* label column on the left, value on the right */
+.entry-detail-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 0.75rem;
+}
+
+.entry-detail-row dt {
+    font-weight: 600;
+    color: var(--color-sage-light);
+}
+
+.entry-detail-row dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* placeholder for fields the user left blank */
+.entry-detail-empty {
+    font-style: italic;
+    opacity: 0.65;
+}
+
+.entry-detail-notes h3 {
+    margin: 0.5rem 0 0.25rem;
+    font-size: 1rem;
+    color: var(--color-sage-light);
+}
+
+/* keeps the line breaks the user typed */
+.entry-detail-notes p {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* stack image above details on small screens (same breakpoint as the hamburger menu) */
+@media (max-width: 767px) {
+    .entry-detail-card {
+        grid-template-columns: 1fr;
+    }
+
+    .entry-detail-media {
+        height: 280px;
+        min-height: 0;
+    }
+}
+
+/* EDIT PANEL SLIDE: animates grid-template-rows from 0fr to 1fr, which slides to the
+   form's real height without hard-coding one (reduced motion is handled in animations.css).
+   no opacity fade: opacity below 1 switches off the backdrop blur on the form panels
+   mid-animation, which then pops back on at the end */
+.edit-entry-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s ease;
+}
+
+.edit-entry-panel.is-open {
+    grid-template-rows: 1fr;
+}
+
+.edit-entry-panel-inner {
+    overflow: hidden;
+    min-height: 0;
 }
 
 /* overrides the default orange button styles */
@@ -119,13 +231,14 @@
 }
 
 /* tighter than the browser's default 1em paragraph margins */
-.journal-card-content > p {
+.journal-card-content>p {
     margin: 0.25rem 0;
 }
 
 /* less space under the card title (the edit page heading keeps its full padding) */
 .journal-card-content .entry-species {
     padding: 5px 10px;
+    min-height: 100px;
 }
 
 /* fixed 100px box - its size never changes, so the card grid doesn't shift on hover */
@@ -165,7 +278,8 @@
     max-height: 190px;
     overflow-y: auto;
     padding: 8px;
-    background: white;
+    /* solid so the card text underneath doesn't show through */
+    background: var(--color-panel-solid);
     border-radius: var(--radius-sm);
     box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
 }
@@ -245,6 +359,7 @@ form {
 
 .entries-dropdown {
     padding: 5px;
+    margin: 20px;
     height: 30px;
     width: 250px;
     font-family: var(--font-body);
@@ -254,13 +369,6 @@ form {
 .journal-form {
     align-items: center;
     justify-content: center;
-}
-
-.journal-img-container {
-    margin: 10px;
-    align-items: center;
-    justify-content: center;
-    display: flex;
 }
 
 /* label sits tight to its field; extra space separates one field from the next */
@@ -287,6 +395,9 @@ form {
     grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
     gap: 8px;
     margin-top: 6px;
+    /* stops the thumbnails' full photo widths from stretching the form panel;
+       the grid just fills whatever width the panel already has */
+    contain: inline-size;
 }
 
 .image-preview-item {
@@ -377,8 +488,7 @@ input[type="file"]:disabled::file-selector-button {
 
 .required-note {
     color: white;
-    margin: 10px 0 0 0;
-    text-align: center;
+    margin: 0px 0 0 30px;
 }
 
 .journal-sort {

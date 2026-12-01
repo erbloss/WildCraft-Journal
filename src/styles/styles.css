@@ -27,6 +27,15 @@
     --color-footer: #181610;
     --color-error: #AC0202;
 
+    /* dark see-through panel behind white text (form sections, journal and entry cards);
+       the solid version is for pop-ups that must fully cover what's under them */
+    --color-panel: rgba(30, 40, 28, 0.55);
+    --color-panel-solid: #1E281C;
+
+    /* card shadow; reaches 16px below the card, which fits inside .journal-grid's
+       1rem padding so the scrolling row doesn't cut it off */
+    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.45);
+
     /* corners: small for controls, large for cards and panels */
     --radius-sm: 8px;
     --radius-lg: 12px;
@@ -288,7 +297,7 @@ a.button {
     border-radius: var(--radius-lg);
     min-width: 350px;
     /* dark, mostly opaque panel so white labels stay readable over the soil texture */
-    background-color: rgba(30, 40, 28, 0.55);
+    background-color: var(--color-panel);
     backdrop-filter: blur(2px);
 }
 

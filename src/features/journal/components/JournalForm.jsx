@@ -169,8 +169,6 @@ export default function JournalForm({
 
     return (
         <div>
-            <p className="required-note">
-                <small>* required field</small></p>
 
             <form onSubmit={handleSubmit} className="flex-container">
 
@@ -327,6 +325,10 @@ export default function JournalForm({
                     </div>
                 </div>
             </form>
+
+            <p className="required-note">
+                <small>* required field</small></p>
+
         </div>
     );
 }

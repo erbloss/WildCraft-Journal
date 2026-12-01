@@ -9,15 +9,42 @@ import Header from "../../components/layout/Header";
 import { useToast, useConfirm } from "../../components/ui/useFeedback";
 import "../../styles/journal.css";
 
-/* 
+/*
 This is for updating or deleting existing records
 */
+
+// "2026-05-01" or "2026-05-01T00:00:00" -> local date string.
+// built from the parts so a date-only value isn't read as UTC midnight and shown a day early
+function formatEntryDate(value) {
+    if (!value) return "";
+    const [year, month, day] = value.split("T")[0].split("-").map(Number);
+    return new Date(year, month - 1, day).toLocaleDateString();
+}
+
+// [label, value] pairs for the detail card.
+// weather and latitude/longitude always show (with "Not recorded" when empty);
+// the other fields are left out when empty
+function detailRows(entry) {
+    const notRecorded = <span className="entry-detail-empty">Not recorded</span>;
+    const rows = [
+        ["Type", entry.species_type],
+        ["Date Found", formatEntryDate(entry.date)],
+        ["Location", entry.location_name],
+        ["Latitude", entry.latitude || notRecorded],
+        ["Longitude", entry.longitude || notRecorded],
+        ["Weather", entry.weather || notRecorded],
+        ["Logged", entry.created_at && new Date(entry.created_at).toLocaleDateString()],
+    ];
+    return rows.filter(([, value]) => value);
+}
 
 export default function EditEntryPage() {
     const [entries, setEntries] = useState([]);
     // id picked from the dropdown; null until the user picks one
     const [pickedId, setPickedId] = useState(null);
     const [loading, setLoading] = useState(true);
+    // whether the edit form is slid open below the entry card
+    const [editing, setEditing] = useState(false);
 
     const { id } = useParams();
 
@@ -45,6 +72,8 @@ export default function EditEntryPage() {
     // handle dropdown selection ("" is the placeholder, which clears the form)
     function handleSelect(e) {
         setPickedId(e.target.value);
+        // a newly picked entry opens in view mode
+        setEditing(false);
     }
 
     // handle updating an existing entry
@@ -133,28 +162,71 @@ export default function EditEntryPage() {
 
             {entry && (
                 <div className="journal-form">
-                    <div className="journal-img-container">
-                        {/* key resets the carousel to the cover when a different entry is selected */}
-                        <ImageCarousel
-                            key={entry.id}
-                            images={getEntryImageUrls(entry)}
-                            fallback={defaultImage}
-                            alt={entry.species_found}
-                            className="edit-entry-carousel"
-                            imgClassName="journal-img"
-                        />
+
+                    {/* read-only view of the saved entry: image on the left, details on the right */}
+                    <article className="entry-detail-card">
+                        <div className="entry-detail-media">
+                            {/* key resets the carousel to the cover when a different entry is selected */}
+                            <ImageCarousel
+                                key={entry.id}
+                                images={getEntryImageUrls(entry)}
+                                fallback={defaultImage}
+                                alt={entry.species_found}
+                                className="entry-detail-carousel"
+                                imgClassName="journal-img"
+                            />
+                        </div>
+
+                        <div className="entry-detail-info">
+                            <h2 className="entry-species">{entry.species_found}</h2>
+
+                            <dl className="entry-detail-list">
+                                {detailRows(entry).map(([label, value]) => (
+                                    <div className="entry-detail-row" key={label}>
+                                        <dt>{label}</dt>
+                                        <dd>{value}</dd>
+                                    </div>
+                                ))}
+                            </dl>
+
+                            {entry.notes && (
+                                <div className="entry-detail-notes">
+                                    <h3>Notes</h3>
+                                    <p>{entry.notes}</p>
+                                </div>
+                            )}
+                        </div>
+                    </article>
+
+                    <div className="button-row">
+                        <button
+                            type="button"
+                            className="button-secondary"
+                            onClick={() => setEditing((open) => !open)}
+                            aria-expanded={editing}
+                            aria-controls="edit-entry-panel"
+                        >
+                            {editing ? "Close Editor" : "Edit Entry"}
+                        </button>
                     </div>
-                    <h2 className="entry-species text-centered green-backer">
-                        <strong>{entry.species_found}</strong></h2>
 
-
-                    <JournalForm
-                        initialData={entry}
-                        onSubmit={handleUpdate}
-                        submitText="Update Entry"
-                        showDelete={true}
-                        onDelete={handleDelete}
-                    />
+                    {/* stays mounted so the form keeps its values; the grid-row trick
+                        animates the height, and inert keeps hidden fields out of tab order */}
+                    <div
+                        id="edit-entry-panel"
+                        className={`edit-entry-panel ${editing ? "is-open" : ""}`}
+                        inert={!editing}
+                    >
+                        <div className="edit-entry-panel-inner">
+                            <JournalForm
+                                initialData={entry}
+                                onSubmit={handleUpdate}
+                                submitText="Update Entry"
+                                showDelete={true}
+                                onDelete={handleDelete}
+                            />
+                        </div>
+                    </div>
 
                 </div>
             )}
