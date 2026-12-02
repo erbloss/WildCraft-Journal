@@ -43,6 +43,42 @@
     /* fonts: Amarante for headings, Quicksand for everything else */
     --font-heading: "Amarante", serif;
     --font-body: "Quicksand", sans-serif;
+
+    /* page surfaces: what light / dark mode swaps (see DARK MODE below).
+       Light values are the palette colors these surfaces always used. */
+    --color-page-bg: var(--color-sage);
+    --color-text: var(--color-forest);
+    --color-heading-ink: black;
+    --color-surface: var(--color-sage-light);
+    --color-surface-text: var(--color-sage-darker);
+    --color-surface-hover: var(--color-cream);
+    --color-card-bg: white;
+    --color-banner-bg: white;
+    --color-input-bg: white;
+    --color-input-bg-hover: var(--color-input-hover);
+    /* darkens the background textures; none in light mode */
+    --color-texture-shade: transparent;
+}
+
+/* DARK MODE -----------------------------
+   Turned on by <html data-theme="dark"> (set from Settings > Mode, see theme.js).
+   Only the surface tokens change; buttons, panels and the accent stay the same. */
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-page-bg: #141A13;
+    --color-text: var(--color-sage-light);
+    --color-heading-ink: white;
+    --color-surface: #222B20;
+    --color-surface-text: var(--color-sage-light);
+    --color-surface-hover: #313D2E;
+    /* softened rather than dark, so the dark text on cards
+       (weather, facts, home page) stays readable */
+    --color-card-bg: #D7DDCB;
+    /* banner stays white in both modes (not overridden here) */
+    --color-input-bg: #D9DBD7;
+    --color-input-bg-hover: #CBCEC8;
+    --color-texture-shade: rgba(0, 0, 0, 0.5);
 }
 
 /* FONTS --------------------------------- */
@@ -68,15 +104,15 @@ body,
 }
 
 body {
-    background-color: var(--color-sage);
-    color: var(--color-forest);
+    background-color: var(--color-page-bg);
+    color: var(--color-text);
     font-family: var(--font-body);
 }
 
 /* TYPOGRAPHY ---------------------------- */
 h1 {
     font-family: var(--font-heading);
-    color: black;
+    color: var(--color-heading-ink);
     opacity: 50%;
     font-size: 40px;
     letter-spacing: 5px;
@@ -109,7 +145,7 @@ textarea {
     box-sizing: border-box;
     border-radius: var(--radius-sm);
     border: none;
-    background-color: white;
+    background-color: var(--color-input-bg);
     padding: 10px;
     margin: 3px;
     font-family: var(--font-body);
@@ -123,7 +159,7 @@ textarea {
 input:hover,
 select:hover,
 textarea:hover {
-    background-color: var(--color-input-hover);
+    background-color: var(--color-input-bg-hover);
 }
 
 /* clear indicator of the active field, especially for keyboard users */
@@ -188,7 +224,8 @@ ul {
     margin: 5px 0;
     border: 1px solid #ccc;
     border-radius: var(--radius-sm);
-    background: #fff;
+    /* dropdown lists sit under inputs, so they match the input color */
+    background: var(--color-input-bg);
 }
 
 li {
@@ -244,6 +281,21 @@ a.button {
     justify-content: center;
     display: flex;
     margin: 10px;
+}
+
+/* buttons stacked vertically, centered, all the same width */
+.button-col {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    width: min(260px, calc(100% - 40px));
+    margin: 10px auto;
+}
+
+.button-col > button,
+.button-col > .button {
+    margin: 0;
 }
 
 .signout-btn {
@@ -328,7 +380,10 @@ a.button {
 }
 
 .white-backer {
-    background-color: white;
+    background-color: var(--color-card-bg);
+    /* the card stays light in both modes, so its text (e.g. <p>) stays dark
+       instead of picking up dark mode's light page text color */
+    color: var(--color-forest);
     border-radius: var(--radius-lg);
     padding: 20px;
 }
@@ -390,6 +445,10 @@ a.button {
 
 .mb-10 {
     margin-bottom: 10px;
+}
+
+.ml-10 {
+    margin-left: 10px;
 }
 
 .p-10 {

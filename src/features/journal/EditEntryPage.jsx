@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
-import { getEntries, uploadJournalImages, updateEntry, deleteEntry } from "./journalService";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { getEntry, uploadJournalImages, updateEntry, deleteEntry } from "./journalService";
 import defaultImage from "../../assets/images/leaf.png";
 import JournalForm from "./components/JournalForm";
 import ImageCarousel from "../../components/ui/ImageCarousel";
@@ -10,7 +10,8 @@ import { useToast, useConfirm } from "../../components/ui/useFeedback";
 import "../../styles/journal.css";
 
 /*
-This is for updating or deleting existing records
+Shows one journal entry (the id in the URL, from the dashboard's View / Edit button)
+and lets the user update or delete it.
 */
 
 // "2026-05-01" or "2026-05-01T00:00:00" -> local date string.
@@ -39,42 +40,28 @@ function detailRows(entry) {
 }
 
 export default function EditEntryPage() {
-    const [entries, setEntries] = useState([]);
-    // id picked from the dropdown; null until the user picks one
-    const [pickedId, setPickedId] = useState(null);
+    const { id } = useParams();
+    const [entry, setEntry] = useState(null);
     const [loading, setLoading] = useState(true);
     // whether the edit form is slid open below the entry card
     const [editing, setEditing] = useState(false);
-
-    const { id } = useParams();
-
-    // the dropdown choice wins; otherwise use the id from the URL (the dashboard's View / Edit button).
-    // worked out on each render instead of copied into state, so it can't fall out of sync with entries
-    const entry = entries.find((e) => e.id === (pickedId ?? id)) ?? null;
-    const selectedId = entry?.id ?? "";
 
     const navigate = useNavigate();
     const toast = useToast();
     const confirm = useConfirm();
 
-    // load user's entries
+    // load the entry named in the URL
     useEffect(() => {
-        async function loadEntries() {
-            const { data, error } = await getEntries();
-            if (!error) {
-                setEntries(data);
+        async function loadEntry() {
+            const { data, error } = await getEntry(id);
+            if (error) {
+                console.error(error);
             }
+            setEntry(data ?? null);
             setLoading(false);
         }
-        loadEntries();
-    }, []);
-
-    // handle dropdown selection ("" is the placeholder, which clears the form)
-    function handleSelect(e) {
-        setPickedId(e.target.value);
-        // a newly picked entry opens in view mode
-        setEditing(false);
-    }
+        loadEntry();
+    }, [id]);
 
     // handle updating an existing entry
     async function handleUpdate(formData) {
@@ -89,7 +76,7 @@ export default function EditEntryPage() {
         }
         const imageUrls = [...formData.kept_image_urls, ...publicUrls];
 
-        const { error } = await updateEntry(selectedId, {
+        const { error } = await updateEntry(entry.id, {
             location_name: formData.location_name,
             latitude: formData.latitude,
             longitude: formData.longitude,
@@ -123,7 +110,7 @@ export default function EditEntryPage() {
             return;
         }
 
-        const { error } = await deleteEntry(selectedId);
+        const { error } = await deleteEntry(entry.id);
         if (error) {
             console.error(error);
             toast("Error deleting entry. Please try again.", "error");
@@ -138,27 +125,17 @@ export default function EditEntryPage() {
         <div>
             <Header title="Edit Entry" />
 
-            <div className="container-centered">
-                <select
-                    value={selectedId}
-                    onChange={handleSelect}
-                    className="entries-dropdown"
-                    disabled={loading}
-                >
-                    <option value="">
-                        {loading ? "Loading entries..." : "Select a journal entry"}
-                    </option>
-                    {entries.map(entry => (
-                        <option
-                            key={entry.id}
-                            value={entry.id}
-                        >
-                            {new Date(entry.created_at).toLocaleDateString()}
-                            —{" "}{entry.species_found}
-                        </option>
-                    ))}
-                </select>
-            </div>
+            {loading && (
+                <p className="text-centered entry-status" role="status">Loading entry...</p>
+            )}
+
+            {/* bad or deleted id in the URL */}
+            {!loading && !entry && (
+                <div className="text-centered entry-status">
+                    <p>This journal entry couldn't be found.</p>
+                    <Link to="/dashboard" viewTransition className="button">Back to Journal</Link>
+                </div>
+            )}
 
             {entry && (
                 <div className="journal-form">
@@ -166,9 +143,7 @@ export default function EditEntryPage() {
                     {/* read-only view of the saved entry: image on the left, details on the right */}
                     <article className="entry-detail-card">
                         <div className="entry-detail-media">
-                            {/* key resets the carousel to the cover when a different entry is selected */}
                             <ImageCarousel
-                                key={entry.id}
                                 images={getEntryImageUrls(entry)}
                                 fallback={defaultImage}
                                 alt={entry.species_found}
@@ -198,15 +173,30 @@ export default function EditEntryPage() {
                         </div>
                     </article>
 
-                    <div className="button-row">
+                    <div className="button-col">
                         <button
                             type="button"
-                            className="button-secondary"
+                            className="button-primary"
                             onClick={() => setEditing((open) => !open)}
                             aria-expanded={editing}
                             aria-controls="edit-entry-panel"
                         >
                             {editing ? "Close Editor" : "Edit Entry"}
+                        </button>
+
+                        <button
+                            type="button"
+                            className="button-secondary"
+                            onClick={() => handleDelete()}>
+                            Delete Entry
+                        </button>
+
+                        <button
+                            type="button"
+                            className="button-secondary"
+                            onClick={() => navigate("/dashboard", { viewTransition: true })}
+                        >
+                            Back to Journal
                         </button>
                     </div>
 
@@ -228,8 +218,9 @@ export default function EditEntryPage() {
                         </div>
                     </div>
 
-                </div>
-            )}
-        </div>
+                </div >
+            )
+            }
+        </div >
     );
 }

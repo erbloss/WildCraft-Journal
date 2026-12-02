@@ -13,7 +13,7 @@
 
     padding: 1rem;
     box-sizing: border-box;
-    background-color: var(--color-sage-light);
+    background-color: var(--color-surface);
 }
 
 .left-column-content h2 {
@@ -51,7 +51,10 @@
     flex: 1;
     min-width: 0;
     /* allow shrinking so inner scroll areas (journal-grid) scroll instead of widening the page */
-    background-image: url('../assets/textures/Texturelabs_Atmosphere_207XL.jpg');
+    /* the gradient is a shade layer: transparent in light mode, darkens the texture in dark mode */
+    background-image:
+        linear-gradient(var(--color-texture-shade), var(--color-texture-shade)),
+        url('../assets/textures/Texturelabs_Atmosphere_207XL.jpg');
     background-size: cover;
     background-position: center;
     /* sized to the viewport instead of this element, so the texture doesn't zoom in
@@ -77,8 +80,10 @@
     content: "";
     position: absolute;
     inset: 0;
-    background-image: url('../assets/textures/Texturelabs_Soil_128S.jpg');
-    background-size: 600px auto;
+    background-image:
+        linear-gradient(var(--color-texture-shade), var(--color-texture-shade)),
+        url('../assets/textures/Texturelabs_Soil_128S.jpg');
+    background-size: auto, 600px auto;
     background-repeat: repeat;
     background-position: top left;
     opacity: 0.6;
@@ -130,11 +135,11 @@
     margin: 0px;
     padding: 0px;
     height: 20vh;
-    background-color: white;
+    background-color: var(--color-banner-bg);
 }
 
 .topnav {
-    background-color: var(--color-sage-light);
+    background-color: var(--color-surface);
     overflow: hidden;
     font-family: var(--font-body);
     margin: 0;
@@ -142,7 +147,7 @@
 
 .topnav a {
     float: right;
-    color: var(--color-sage-darker);
+    color: var(--color-surface-text);
     text-align: center;
     padding: 14px 16px;
     text-decoration: none;
@@ -150,7 +155,7 @@
 }
 
 .topnav a:hover {
-    background-color: var(--color-cream);
+    background-color: var(--color-surface-hover);
 }
 
 .topnav a.active {
@@ -167,7 +172,7 @@
     display: none;
     float: right;
     background: none;
-    color: var(--color-sage-darker);
+    color: var(--color-surface-text);
     min-width: 0;
     margin: 0;
     padding: 10px 16px;
@@ -177,6 +182,10 @@
 
 .menu-toggle:hover {
     background-color: white;
+}
+
+[data-theme="dark"] .menu-toggle:hover {
+    background-color: var(--color-surface-hover);
 }
 
 /* ☰ / ✕ icon spins in each time it changes (the span re-mounts via its key in Navbar.jsx) */
@@ -241,4 +250,9 @@
     left: 0;
 
     padding: 10px 0;
+}
+
+/* HEADER ------------- */
+.page-header {
+    margin-top: 20px;
 }

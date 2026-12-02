@@ -1,5 +1,7 @@
+/* one row in the dashboard's stacked list: image left, details right */
 .journal-card {
-    flex: 0 0 min(80vw, 320px);
+    width: min(800px, 100%);
+    margin: 0 auto;
     /* same dark panel as the entry detail card on the edit page */
     background: var(--color-panel);
     backdrop-filter: blur(2px);
@@ -8,11 +10,16 @@
     overflow: hidden;
     box-shadow: var(--shadow-card);
     transition: transform .2s;
-    margin: 0px 10px;
-    /* column layout lets the content area fill the card so the footer can sit at the bottom */
     display: flex;
-    flex-direction: column;
-    min-height: 480px;
+    flex-direction: row;
+    min-height: 200px;
+}
+
+/* fixed-width image column on the left; the image fills it whatever its shape */
+.journal-card-media {
+    flex: 0 0 240px;
+    align-self: stretch;
+    min-height: 200px;
 }
 
 /* title and field labels match the entry detail card */
@@ -27,7 +34,7 @@
 
 .journal-card-img {
     width: 100%;
-    height: 220px;
+    height: 100%;
     object-fit: cover;
     display: block;
 }
@@ -223,11 +230,12 @@
 }
 
 .journal-card-content {
-    padding: 0 1rem 0 1rem;
+    padding: 0.75rem 1.25rem 0 1.25rem;
     display: flex;
     gap: 0px;
     flex-direction: column;
     flex: 1;
+    min-width: 0;
 }
 
 /* tighter than the browser's default 1em paragraph margins */
@@ -237,8 +245,8 @@
 
 /* less space under the card title (the edit page heading keeps its full padding) */
 .journal-card-content .entry-species {
-    padding: 5px 10px;
-    min-height: 100px;
+    padding: 0;
+    margin: 0 0 0.5rem 0;
 }
 
 /* fixed 100px box - its size never changes, so the card grid doesn't shift on hover */
@@ -312,35 +320,29 @@
     letter-spacing: 3px;
 }
 
+/* vertical list of journal cards */
 .journal-grid {
     display: flex;
-    gap: 1.5rem;
-    overflow-x: auto;
-    overflow-y: hidden;
+    flex-direction: column;
+    gap: 1.25rem;
     padding: 1rem;
-    scroll-behavior: smooth;
 }
 
 /* small screens (same breakpoint as the hamburger menu in layout.css):
-   cards shrink to 80% of their size. zoom (not transform: scale) so the
-   space each card takes up in the row shrinks too, leaving no empty gaps */
+   narrower image column so the details still have room */
 @media (max-width: 767px) {
-    .journal-card {
-        zoom: 0.8;
+    .journal-card-media {
+        flex-basis: 130px;
+        min-height: 160px;
     }
-}
 
-.journal-grid::-webkit-scrollbar {
-    height: 8px;
-}
+    .journal-card-content {
+        padding: 0.5rem 0.75rem 0 0.75rem;
+    }
 
-.journal-grid::-webkit-scrollbar-thumb {
-    background: #8a8a8a;
-    border-radius: var(--radius-sm);
-}
-
-.journal-grid::-webkit-scrollbar-track {
-    background: transparent;
+    .journal-card-footer {
+        flex-wrap: wrap;
+    }
 }
 
 form {
@@ -357,13 +359,11 @@ form {
     width: 94%;
 }
 
-.entries-dropdown {
-    padding: 5px;
-    margin: 20px;
-    height: 30px;
-    width: 250px;
+/* edit page: loading and "not found" messages */
+.entry-status {
+    color: white;
     font-family: var(--font-body);
-    border-radius: var(--radius-sm);
+    margin: 40px auto;
 }
 
 .journal-form {
@@ -491,32 +491,192 @@ input[type="file"]:disabled::file-selector-button {
     margin: 0px 0 0 30px;
 }
 
-.journal-sort {
+/* row above the cards: add, filter and sort icons on the right */
+.journal-toolbar {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    gap: 0.75rem;
-    padding: 0 20px 0.5rem 0;
-    max-width: 200px;
-    margin-left: auto;
+    justify-content: space-between;
+    gap: 1rem;
+    /* same width as the cards (800px max, inside .journal-grid's 1rem side padding),
+       so the last icon lines up with the cards' right edge */
+    width: min(800px, calc(100% - 2rem));
+    margin: 0 auto;
+    padding-top: 10px;
 }
 
-.journal-sort select {
-    padding: 0.5rem 0.75rem;
+/* search box: fills the space left of the icons, icon drawn inside the input */
+.journal-search {
+    position: relative;
+    flex: 1 1 auto;
+    max-width: 360px;
+    min-width: 0;
+}
+
+.journal-search input {
+    width: 100%;
+    height: 42px;
+    padding: 0 0.75rem 0 2.25rem;
+    margin: 0;
+    box-sizing: border-box;
     border: 1px solid white;
     border-radius: var(--radius-sm);
+    background: transparent;
+    color: white;
+    font-family: var(--font-body);
+    font-size: 15px;
+}
+
+.journal-search input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.journal-search input:focus-visible {
+    outline: 2px solid var(--color-sage-light);
+    outline-offset: 2px;
+}
+
+.journal-search-icon {
+    position: absolute;
+    left: 0.7rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    pointer-events: none;
+}
+
+/* add, filter and sort icons, side by side */
+.journal-tools {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* square icon button shared by filter and sort.
+   resets the global button styles so both icons look the same */
+.journal-tool-button {
+    position: relative;
+    flex: 0 0 auto;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: 1px solid white;
+    border-radius: var(--radius-sm);
+    color: white;
+    /* the add button is a link: no underline */
+    text-decoration: none;
     cursor: pointer;
+    transition: background-color .2s;
+}
+
+.journal-tool-button:hover,
+.journal-tool-button[aria-expanded="true"] {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.journal-tool-button:focus-visible,
+/* the sort select is invisible but still receives focus, so show the ring on the button */
+.journal-sort:focus-within {
+    outline: 2px solid var(--color-sage-light);
+    outline-offset: 2px;
+}
+
+/* FILTER MENU */
+.journal-filter {
+    position: relative;
+}
+
+/* number of active filters, on the icon's top-right corner */
+.journal-filter-badge {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 9px;
+    background: var(--color-sage-light);
+    color: #1c1c1c;
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 18px;
+    text-align: center;
+}
+
+/* drops down under the icon, aligned to its right edge so it stays on screen */
+.journal-filter-panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 10;
+    width: 230px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem;
+    background: var(--color-panel);
+    backdrop-filter: blur(6px);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-card);
+    color: white;
     font-family: var(--font-body);
 }
 
-@media (max-width: 480px) {
-    .journal-sort {
-        justify-content: space-between;
-    }
+.journal-filter-panel label {
+    color: var(--color-sage-light);
+    font-size: 14px;
+    margin-top: 0.25rem;
+}
 
-    .journal-sort select {
-        max-width: 65%;
-    }
+.journal-filter-panel select {
+    padding: 0.4rem 0.5rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    cursor: pointer;
+}
+
+.journal-filter-clear {
+    margin-top: 0.75rem;
+}
+
+.journal-filter-clear:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* shown when filters hide every entry */
+.journal-empty {
+    text-align: center;
+    color: white;
+    font-family: var(--font-body);
+}
+
+.journal-empty .link-button {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--color-sage-light);
+    text-decoration: underline;
+    cursor: pointer;
+    font: inherit;
+}
+
+.journal-sort-icon {
+    pointer-events: none;
+}
+
+/* covers the whole button so a click anywhere opens the option list */
+.journal-sort select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    font-family: var(--font-body);
 }
 
 /* RECIPE FORM ------------ */
@@ -537,4 +697,136 @@ input[type="file"]:disabled::file-selector-button {
 .form-message {
     color: white;
     margin: 0;
+}
+/* PAGINATION (dashboard, more than 15 entries) */
+.journal-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem 2rem;
+}
+
+/* same outlined square look as the toolbar icons, a little smaller */
+.journal-page-button {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 0.5rem;
+    margin: 0;
+    background: transparent;
+    border: 1px solid white;
+    border-radius: var(--radius-sm);
+    color: white;
+    font-family: var(--font-body);
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color .2s;
+}
+
+.journal-page-button:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.journal-page-button:focus-visible {
+    outline: 2px solid var(--color-sage-light);
+    outline-offset: 2px;
+}
+
+/* the page being shown */
+.journal-page-button[aria-current="page"] {
+    background: var(--color-sage-light);
+    border-color: var(--color-sage-light);
+    color: #1c1c1c;
+    font-weight: bold;
+}
+
+.journal-page-button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* STEPPED NEW ENTRY FORM ----------------
+   The new entry page shows one form section ("slide") at a time,
+   moving between them with Previous / Next (see JournalForm's `stepped` prop). */
+
+/* .flex-section sets display: flex, which would otherwise override the hidden attribute */
+.flex-section[hidden] {
+    display: none;
+}
+
+.stepped-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(450px, calc(100% - 20px));
+    margin: 0 auto;
+}
+
+.stepped-form > .flex-section {
+    align-self: stretch;
+    min-width: 0;
+}
+
+/* progress row above the slide: numbered circles with titles */
+.form-steps {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 10px auto;
+    padding: 0;
+    border: none;
+    background: none;
+    list-style: none;
+}
+
+.form-step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: default;
+    color: var(--color-sage-light);
+    opacity: 0.6;
+    font-weight: 600;
+}
+
+.form-step.active,
+.form-step.done {
+    opacity: 1;
+}
+
+.form-step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: var(--color-panel-solid);
+    color: white;
+}
+
+.form-step.active .form-step-number {
+    background-color: var(--color-accent);
+}
+
+.form-step.done .form-step-number {
+    background-color: var(--color-sage-dark);
+}
+
+.form-step-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+/* small screens: just the numbers, so the progress row fits */
+@media (max-width: 767px) {
+    .form-steps {
+        gap: 1rem;
+    }
+
+    .form-step-title {
+        display: none;
+    }
 }

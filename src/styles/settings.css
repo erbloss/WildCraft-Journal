@@ -1,0 +1,197 @@
+/* SETTINGS PAGE -------------------------
+   Narrow category list on the left, the chosen category's panel on the right. */
+
+.settings-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    width: min(900px, calc(100% - 40px));
+    margin: 20px auto;
+}
+
+/* LEFT: category list */
+.settings-nav {
+    flex: 0 0 180px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-panel);
+    backdrop-filter: blur(2px);
+}
+
+/* overrides the default orange button so inactive items read as a quiet list */
+.settings-nav-item {
+    margin: 0;
+    min-width: 0;
+    text-align: left;
+    background-color: transparent;
+    color: var(--color-sage-light);
+    font-size: 1rem;
+}
+
+.settings-nav-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.settings-nav-item.active {
+    background-color: var(--color-accent-soft);
+    color: white;
+}
+
+.settings-nav-item:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 1px;
+}
+
+/* RIGHT: selected category */
+.settings-panel {
+    flex: 1;
+    min-width: 0;
+    padding: 20px;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-panel);
+    backdrop-filter: blur(2px);
+    color: white;
+}
+
+.settings-section h2 {
+    margin-top: 0;
+}
+
+.settings-intro,
+.settings-muted {
+    color: var(--color-sage-light);
+}
+
+/* profile details: label / value pairs */
+.settings-details {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 10px 20px;
+    margin: 0;
+}
+
+.settings-details dt {
+    font-weight: bold;
+}
+
+.settings-details dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* the panel already supplies the dark backdrop, so the form's section doesn't add another */
+.settings-form {
+    max-width: 400px;
+}
+
+.settings-form .flex-section {
+    min-width: 0;
+    padding: 0;
+    background-color: transparent;
+    backdrop-filter: none;
+}
+
+.settings-form button {
+    margin: 10px 0 0;
+}
+
+/* MODE TOGGLE --------------------------- */
+.mode-toggle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mode-toggle-label {
+    color: var(--color-sage-light);
+    opacity: 0.6;
+    font-weight: 600;
+}
+
+.mode-toggle-label.active {
+    opacity: 1;
+}
+
+/* the switch track (overrides the default button look) */
+.mode-switch {
+    position: relative;
+    width: 56px;
+    height: 30px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border-radius: 999px;
+    background-color: var(--color-sage-dark);
+    transition: background-color 0.2s ease;
+}
+
+.mode-switch:hover {
+    background-color: var(--color-sage-darker);
+}
+
+.mode-switch.on {
+    background-color: var(--color-accent);
+}
+
+.mode-switch.on:hover {
+    background-color: var(--color-forest);
+}
+
+.mode-switch:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.mode-switch-thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: white;
+    transition: transform 0.2s ease;
+}
+
+.mode-switch.on .mode-switch-thumb {
+    transform: translateX(26px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mode-switch,
+    .mode-switch-thumb {
+        transition: none;
+    }
+}
+
+/* small screens: categories become a row of tabs above the panel */
+@media (max-width: 767px) {
+    .settings-layout {
+        flex-direction: column;
+        align-items: stretch;
+        width: calc(100% - 20px);
+    }
+
+    .settings-nav {
+        flex: none;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .settings-nav-item {
+        flex: 1;
+        text-align: center;
+    }
+
+    .settings-details {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+
+    .settings-details dd {
+        margin-bottom: 10px;
+    }
+}

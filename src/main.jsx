@@ -3,10 +3,16 @@ import ReactDOM from "react-dom/client";
 import {
     createBrowserRouter,
     RouterProvider,
+    Navigate,
 } from "react-router-dom";
 
 import "./styles/styles.css";
 import "./styles/animations.css";
+
+import { applyTheme, getStoredTheme } from "./features/settings/theme";
+
+// apply the saved light/dark mode before the first render so the page doesn't flash
+applyTheme(getStoredTheme());
 
 import { FeedbackProvider } from "./components/ui/Feedback";
 import PageContainer from "./components/layout/PageContainer";
@@ -69,8 +75,9 @@ const router = createBrowserRouter([
                         element: <CreateEntryPage />,
                     },
                     {
+                        // entries are opened from the dashboard, so /edit on its own goes there
                         path: "/edit",
-                        element: <EditEntryPage />,
+                        element: <Navigate to="/dashboard" replace />,
                     },
                     {
                         path: "/edit/:id",

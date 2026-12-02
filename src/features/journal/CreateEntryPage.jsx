@@ -58,7 +58,8 @@ export default function CreateEntryPage() {
 
             <JournalForm
                 onSubmit={handleCreate}
-                submitText="Create Entry"
+                submitText="Submit"
+                stepped
             />
         </div >
     )

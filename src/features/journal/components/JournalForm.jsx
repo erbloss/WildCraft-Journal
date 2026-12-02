@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ImageUploadPreview from "../../../utils/ImageUploadPreview";
 import { getEntryImageUrls } from "../../../utils/entryImages";
 import InputPredictor from "./InputPredictor";
@@ -8,6 +8,10 @@ import "../../../styles/journal.css";
 
 const MAX_IMAGES = 5;
 
+// slide titles for the stepped (one section at a time) layout, in order
+const STEPS = ["What & When", "Where", "Notes & Photos"];
+const LAST_STEP = STEPS.length - 1;
+
 export default function JournalForm({
     initialData = null,
     onSubmit,
@@ -16,7 +20,15 @@ export default function JournalForm({
     // for edit page to show delete button
     showDelete = false,
     onDelete,
+    // show one section at a time with Previous / Next buttons (used by the new entry page)
+    stepped = false,
 }) {
+
+    // which slide is showing when stepped; the three sections stay mounted so nothing typed is lost
+    const [step, setStep] = useState(0);
+    const sectionRefs = useRef([]);
+    // skip moving focus on the first render, only when the user changes slides
+    const hasChangedStep = useRef(false);
 
     const [species_found, setSpeciesFound] = useState("");
     const [species_type, setSpeciesType] = useState("");
@@ -137,17 +149,71 @@ export default function JournalForm({
         return regex.test(input);
     }
 
-    // handle the submit button being clicked.  
+    // returns an error message if latitude / longitude aren't decimal degrees, otherwise ""
+    function getCoordinateError() {
+        if (!isDecimalDegree(latitude)) {
+            return "Invalid latitude value. Use decimal degrees, e.g. 44.4759";
+        }
+        if (!isDecimalDegree(longitude)) {
+            return "Invalid longitude value. Use decimal degrees, e.g. -73.2121";
+        }
+        return "";
+    }
+
+    // checks the fields on one slide: the browser's own required-field check,
+    // plus the lat / long format on the Where slide. Returns true when it's OK to move on.
+    function validateStep(index) {
+        const fields = sectionRefs.current[index]?.querySelectorAll("input, select, textarea") ?? [];
+        for (const field of fields) {
+            // reportValidity shows the browser's "Please fill out this field" bubble
+            if (!field.reportValidity()) return false;
+        }
+
+        if (index === 1) {
+            const coordinateError = getCoordinateError();
+            setMessage(coordinateError);
+            if (coordinateError) return false;
+        }
+        return true;
+    }
+
+    function goNext() {
+        setMessage("");
+        if (!validateStep(step)) return;
+        hasChangedStep.current = true;
+        setStep((current) => Math.min(current + 1, LAST_STEP));
+    }
+
+    function goPrevious() {
+        setMessage("");
+        hasChangedStep.current = true;
+        setStep((current) => Math.max(current - 1, 0));
+    }
+
+    // after changing slides, put keyboard focus on the new slide's first field
+    useEffect(() => {
+        if (!stepped || !hasChangedStep.current) return;
+        sectionRefs.current[step]?.querySelector("input, select, textarea")?.focus();
+    }, [step, stepped]);
+
+    // handle the submit button being clicked.
     const handleSubmit = async (e) => {
         e.preventDefault();
 
+        // pressing Enter in a field on an earlier slide moves forward instead of submitting
+        if (stepped && step < LAST_STEP) {
+            goNext();
+            return;
+        }
+
         // validate latitude and longitude (the message shows above the buttons)
         setMessage("");
-        if (!isDecimalDegree(latitude)) {
-            return setMessage("Invalid latitude value. Use decimal degrees, e.g. 44.4759");
-        }
-        if (!isDecimalDegree(longitude)) {
-            return setMessage("Invalid longitude value. Use decimal degrees, e.g. -73.2121");
+        const coordinateError = getCoordinateError();
+        if (coordinateError) {
+            setMessage(coordinateError);
+            // send the user back to the slide with the problem
+            if (stepped) setStep(1);
+            return;
         }
         // return form data
         await onSubmit({
@@ -170,10 +236,32 @@ export default function JournalForm({
     return (
         <div>
 
-            <form onSubmit={handleSubmit} className="flex-container">
+            {stepped && (
+                <ol className="form-steps" aria-label="Form progress">
+                    {STEPS.map((title, index) => (
+                        <li
+                            key={title}
+                            className={index === step ? "form-step active" : index < step ? "form-step done" : "form-step"}
+                            aria-current={index === step ? "step" : undefined}
+                        >
+                            <span className="form-step-number">{index + 1}</span>
+                            <span className="form-step-title">{title}</span>
+                        </li>
+                    ))}
+                </ol>
+            )}
+
+            <form
+                onSubmit={handleSubmit}
+                className={stepped ? "flex-container stepped-form" : "flex-container"}
+            >
 
                 {/* New form section **************************** */}
-                <div className="flex-section">
+                <div
+                    className="flex-section"
+                    ref={(el) => { sectionRefs.current[0] = el; }}
+                    hidden={stepped && step !== 0}
+                >
 
                     <div className="form-field">
                         <label htmlFor="species-found">Species Found*</label>
@@ -214,7 +302,11 @@ export default function JournalForm({
                 </div>
 
                 {/* New form section **************************** */}
-                <div className="flex-section">
+                <div
+                    className="flex-section"
+                    ref={(el) => { sectionRefs.current[1] = el; }}
+                    hidden={stepped && step !== 1}
+                >
 
                     <div className="form-field">
                         <label htmlFor="location-name">Location</label>
@@ -266,7 +358,11 @@ export default function JournalForm({
                 </div>
 
                 {/* New form section ***************************** */}
-                <div className="flex-section">
+                <div
+                    className="flex-section"
+                    ref={(el) => { sectionRefs.current[2] = el; }}
+                    hidden={stepped && step !== 2}
+                >
                     <div className="form-field">
                         <label htmlFor="notes">Notes</label>
                         <textarea
@@ -302,28 +398,67 @@ export default function JournalForm({
                         onSetCover={handleSetCover}
                     />
 
-                    {message && (
-                        <p className="form-message" role="alert">{message}</p>
+                    {/* single-page layout (edit page): message and buttons live in this section */}
+                    {!stepped && (
+                        <>
+                            {message && (
+                                <p className="form-message" role="alert">{message}</p>
+                            )}
+
+                            <div className="button-row flex-section">
+                                <button
+                                    type="submit"
+                                    disabled={loading}
+                                >
+                                    {loading ? "Saving..." : submitText}
+                                </button>
+
+                                {showDelete && (
+                                    <button
+                                        type="button"
+                                        onClick={onDelete}
+                                        className="delete-btn button-secondary"
+                                    > Delete Entry
+                                    </button>
+                                )}
+                            </div>
+                        </>
                     )}
-
-                    <div className="button-row flex-section">
-                        <button
-                            type="submit"
-                            disabled={loading}
-                        >
-                            {loading ? "Saving..." : submitText}
-                        </button>
-
-                        {showDelete && (
-                            <button
-                                type="button"
-                                onClick={onDelete}
-                                className="delete-btn button-secondary"
-                            > Delete Entry
-                            </button>
-                        )}
-                    </div>
                 </div>
+
+                {/* slide navigation: Previous / Next, and Submit on the last slide */}
+                {stepped && (
+                    <div className="form-step-nav">
+                        {message && (
+                            <p className="form-message" role="alert">{message}</p>
+                        )}
+
+                        <div className="button-row">
+                            {step > 0 && (
+                                <button
+                                    key="previous"
+                                    type="button"
+                                    className="button-secondary"
+                                    onClick={goPrevious}
+                                    disabled={loading}
+                                >
+                                    Previous
+                                </button>
+                            )}
+
+                            {/* keys keep React from reusing the Next button as Submit mid-click */}
+                            {step < LAST_STEP ? (
+                                <button key="next" type="button" onClick={goNext}>
+                                    Next
+                                </button>
+                            ) : (
+                                <button key="submit" type="submit" disabled={loading}>
+                                    {loading ? "Saving..." : submitText}
+                                </button>
+                            )}
+                        </div>
+                    </div>
+                )}
             </form>
 
             <p className="required-note">

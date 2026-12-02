@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { NavLink, useMatch } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
 import "../../styles/layout.css";
 
@@ -7,6 +7,8 @@ import "../../styles/layout.css";
 export default function Navbar() {
     const [isSticky, setIsSticky] = useState(false);
     const [user, setUser] = useState(null);
+    // an entry's page belongs to the journal, so "My Journal" stays highlighted there too
+    const onEntryPage = useMatch("/edit/:id");
     // hamburger menu open/closed (only used on screens under 768px)
     const [menuOpen, setMenuOpen] = useState(false);
 
@@ -84,20 +86,25 @@ export default function Navbar() {
                         className={`topnav-links ${menuOpen ? "open" : ""}`}
                         onClick={handleLinkClick}
                     >
-                        <Link to="/" viewTransition>Home </Link>
+                        {/* NavLink adds the "active" class (see .topnav a.active) to the current page's link */}
+                        <NavLink to="/" end viewTransition>Home</NavLink>
 
                         {user ? (
                             <>
-                                <Link to="/dashboard" viewTransition>My Journal</Link>
-                                <Link to="/entries" viewTransition>New Entry</Link>
-                                <Link to="/edit" viewTransition>Edit Entry</Link>
-                                <Link to="/recipes" viewTransition>Recipes</Link>
-                                <Link to="/settings"
-                                    viewTransition>Settings</Link>
-                                <Link to="/signout" viewTransition>Sign Out</Link>
+                                <NavLink
+                                    to="/dashboard"
+                                    viewTransition
+                                    className={({ isActive }) => (isActive || onEntryPage ? "active" : "")}
+                                >
+                                    My Journal
+                                </NavLink>
+                                <NavLink to="/entries" viewTransition>New Entry</NavLink>
+                                <NavLink to="/recipes" viewTransition>Recipes</NavLink>
+                                <NavLink to="/settings" viewTransition>Settings</NavLink>
+                                <NavLink to="/signout" viewTransition>Sign Out</NavLink>
                             </>
                         ) : (
-                            <Link to="/login" viewTransition>Sign In</Link>
+                            <NavLink to="/login" viewTransition>Sign In</NavLink>
 
                         )}
                     </div>

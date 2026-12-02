@@ -32,11 +32,13 @@ export default function SignoutPage() {
     return (
 
         <div className="container-centered">
-            <Header title="Sign Out?" />
+            <h1><small>
+                Are you sure you want to leave?</small></h1>
 
             <form onSubmit={handleSubmit} className="button-row">
                 <button
                     type="submit"
+                    className="button-secondary"
                     disabled={loading}
                 >
                     {loading ? "Loading..." : "Sign Out"}

@@ -30,6 +30,16 @@ export async function getEntries() {
     return { data, error };
 }
 
+// one entry by id; data is null when it doesn't exist (or belongs to another user)
+export async function getEntry(entryID) {
+    const { data, error } = await supabase
+        .from("journal_entries")
+        .select("*")
+        .eq("id", entryID)
+        .maybeSingle();
+    return { data, error };
+}
+
 export async function updateEntry(entryID, entryData) {
     const { data, error } = await supabase
         .from("journal_entries")
