@@ -23,7 +23,10 @@
 }
 
 /* title and field labels match the entry detail card */
-.journal-card h2,
+.journal-card h2 {
+    color: white;
+}
+
 .journal-card-content strong {
     color: var(--color-sage-light);
 }
@@ -698,6 +701,7 @@ input[type="file"]:disabled::file-selector-button {
     color: white;
     margin: 0;
 }
+
 /* PAGINATION (dashboard, more than 15 entries) */
 .journal-pagination {
     display: flex;
@@ -762,7 +766,7 @@ input[type="file"]:disabled::file-selector-button {
     margin: 0 auto;
 }
 
-.stepped-form > .flex-section {
+.stepped-form>.flex-section {
     align-self: stretch;
     min-width: 0;
 }

@@ -113,7 +113,7 @@ body,
 }
 
 body {
-    background-color: var(--color-page-bg);
+    background-color: var(--color-sage-dark);
     color: var(--color-text);
     font-family: var(--font-body);
 }
@@ -333,8 +333,8 @@ a.button {
     margin: 10px auto;
 }
 
-.button-col > button,
-.button-col > .button {
+.button-col>button,
+.button-col>.button {
     margin: 0;
 }
 

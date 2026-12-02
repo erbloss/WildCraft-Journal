@@ -14,6 +14,77 @@
     padding: 1rem;
     box-sizing: border-box;
     background-color: var(--color-surface);
+    overflow: hidden;
+    transition: width 0.3s ease, flex-basis 0.3s ease, padding 0.3s ease;
+}
+
+/* COLLAPSIBLE LEFT COLUMN ---------------
+   The tab in PageContainer.jsx shrinks the column to a thin strip holding only the tab.
+   .collapsed (two classes) outranks the small-screen .left-column width below. */
+.left-column.collapsed {
+    flex: 0 0 48px;
+    width: 48px;
+    padding: 0.5rem 0;
+}
+
+/* small square tab with double chevrons (overrides the default orange button) */
+.left-column-tab {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    min-width: 0;
+    margin: 0 0 0.5rem auto;
+    padding: 0;
+    border: 1px solid var(--color-surface-text);
+    border-radius: var(--radius-sm);
+    background-color: transparent;
+    color: var(--color-surface-text);
+}
+
+.left-column-tab:hover {
+    background-color: var(--color-surface-hover);
+}
+
+.left-column-tab:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 1px;
+}
+
+.left-column-tab svg {
+    transition: transform 0.3s ease;
+}
+
+/* centered in the strip, chevrons flipped to point outward (») */
+.left-column.collapsed .left-column-tab {
+    margin: 0 auto;
+}
+
+.left-column.collapsed .left-column-tab svg {
+    transform: rotate(180deg);
+}
+
+/* content fades out, then is hidden once the column has finished closing */
+/* on opening, fade in after the column has mostly widened so text doesn't visibly rewrap */
+.left-column-body {
+    opacity: 1;
+    transition: opacity 0.2s ease 0.15s;
+}
+
+.left-column.collapsed .left-column-body {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.15s ease, visibility 0s linear 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .left-column,
+    .left-column-tab svg,
+    .left-column-body,
+    .left-column.collapsed .left-column-body {
+        transition: none;
+    }
 }
 
 .left-column-content h2 {
@@ -99,14 +170,6 @@
     flex-direction: column;
 }
 
-.leaf-overlay {
-    background-image: url("../assets/images/leaf.png");
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
-    opacity: 30%;
-}
-
 /* NAVBAR ----------*/
 .topnnav-container {
     position: relative;
@@ -122,20 +185,69 @@
     z-index: 1000;
 }
 
-.companyName-img {
-    height: 130px;
-    width: auto;
-}
 
+/* round logo at the top of the left column. A square that follows the column's width
+   (capped at 210px), so on phones it shrinks with the narrow column instead of
+   stretching into a tall oval with a fixed 210px height */
 .banner-background {
     background-image: url("../assets/images/logo.png");
     background-repeat: no-repeat;
-    background-size: auto;
-    background-position: 4rem;
-    margin: 0px;
-    padding: 0px;
-    height: 20vh;
-    background-color: var(--color-banner-bg);
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    max-width: 200px;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    border-radius: 50%;
+}
+
+/* leaf strip above the nav. Height follows the width (aspect-ratio) instead of the
+   window height (vh), so the leaf scales as a whole and shows the same crop at every
+   screen size. The ratio is the strip's shape at 656px wide: 656 wide x 80 tall.
+   Taller strip -> smaller second number; thinner strip -> larger. */
+.leaf-overlay {
+    position: relative;
+    /* centers the company name between the two leaves */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 656 / 80;
+}
+
+/* the leaf is drawn twice: as-is on the left half, mirrored on the right half */
+.leaf-overlay::before,
+.leaf-overlay::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    background-image: url("../assets/images/leaf.png");
+    background-size: cover;
+    background-position: center;
+}
+
+.leaf-overlay::before {
+    left: 0;
+}
+
+/* flipped on its vertical axis, so the two halves mirror each other at the center */
+.leaf-overlay::after {
+    right: 0;
+    transform: scaleX(-1);
+}
+
+/* company name between the leaves; sized from the strip's height so it scales with it,
+   and positioned above the leaf layers */
+.companyName-img {
+    position: relative;
+    z-index: 1;
+    height: 85%;
+    width: auto;
+    max-width: 60%;
+    object-fit: contain;
+    opacity: 60%;
 }
 
 .topnav {

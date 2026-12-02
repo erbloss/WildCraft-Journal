@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { NavLink, useMatch } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
+import companyName from "../../assets/images/companyName.png";
 import "../../styles/layout.css";
 
 
@@ -61,10 +62,14 @@ export default function Navbar() {
 
     return (
         <header>
-            <div className="banner-background"></div>
-
+            {/* leaf strip: leaf on the left, mirrored leaf on the right, company name centered between */}
+            <div className="leaf-overlay">
+                <img className="companyName-img" src={companyName} alt="WildCraft Journal" />
+            </div>
             <div className={`topnav-container ${isSticky ? "sticky" : ""}`}>
+
                 <nav className="topnav">
+
                     {/* hamburger button - hidden on screens 768px and wider */}
                     <button
                         type="button"
