@@ -4,21 +4,6 @@ A full-stack foraging journal built with **React 19**, **Vite**, and **Supabase*
 
 ---
 
-## 📸 Screenshots
-
-### Existing Journal Entry Carousel
-![Journal Entry Dashboard](screenshots/JournalDashboard_SS.png)
-
-### Create Journal Entry
-![Create New Entry](screenshots/NewEntry_SS.png)
-
-### Edit Entry Display Card
-![Edit Entry Display Card](screenshots/EditEntry_SS.png)
-
-### Recipes Section
-![Recipes](screenshots/Recipes_SS.png)
-
----
 
 ## ✨ Features
 
