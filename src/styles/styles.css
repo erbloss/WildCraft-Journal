@@ -54,8 +54,18 @@
     --color-surface-hover: var(--color-cream);
     --color-card-bg: white;
     --color-banner-bg: white;
-    --color-input-bg: white;
-    --color-input-bg-hover: var(--color-input-hover);
+    /* dropdown lists (e.g. species suggestions) stay solid so they cover what's under them */
+    --color-list-bg: white;
+
+    /* form fields are transparent, so their colors follow what's behind them.
+       Defaults suit the dark see-through panels most forms sit on (measured over the
+       brightest 5% of the textures: text 7.6:1, placeholder 5.6:1).
+       Light cards (.white-backer) switch these to dark values below. */
+    --input-text: white;
+    --input-placeholder: rgba(255, 255, 255, 0.8);
+    --input-border: rgba(255, 255, 255, 0.6);
+    --input-hover: rgba(255, 255, 255, 0.08);
+    --input-scheme: dark;
     /* darkens the background textures; none in light mode */
     --color-texture-shade: transparent;
 }
@@ -76,8 +86,7 @@
        (weather, facts, home page) stays readable */
     --color-card-bg: #D7DDCB;
     /* banner stays white in both modes (not overridden here) */
-    --color-input-bg: #D9DBD7;
-    --color-input-bg-hover: #CBCEC8;
+    --color-list-bg: #D9DBD7;
     --color-texture-shade: rgba(0, 0, 0, 0.5);
 }
 
@@ -144,22 +153,50 @@ textarea {
     resize: none;
     box-sizing: border-box;
     border-radius: var(--radius-sm);
-    border: none;
-    background-color: var(--color-input-bg);
+    /* transparent field with an outline, like the dashboard search box */
+    border: 1px solid var(--input-border);
+    background-color: transparent;
     padding: 10px;
     margin: 3px;
     font-family: var(--font-body);
     /* 16px keeps Quicksand legible and stops iOS from zooming in on focus */
     font-size: 1rem;
     font-weight: 500;
-    color: var(--color-text-input);
+    color: var(--input-text);
+    /* light or dark native parts (date picker icon, checkbox) to match the text */
+    color-scheme: var(--input-scheme);
 }
 
-/* subtle solid tint (not transparency) so the texture never shows behind typed text */
+/* faint tint on hover so the field still reads as interactive */
 input:hover,
 select:hover,
 textarea:hover {
-    background-color: var(--color-input-bg-hover);
+    background-color: var(--input-hover);
+}
+
+/* the opened option list can't be transparent, so give it a solid panel */
+option {
+    background-color: var(--color-panel-solid);
+    color: white;
+}
+
+/* browser autofill paints its own light background; keep the field transparent with our text color */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--input-text);
+    caret-color: var(--input-text);
+    transition: background-color 9999s ease-out 0s;
+}
+
+/* fields on light cards (e.g. the weather zip code box) use dark text instead */
+.white-backer {
+    --input-text: var(--color-text-input);
+    /* darker than sage-darker so it stays above 4.5:1 on dark mode's off-white card */
+    --input-placeholder: #4A5547;
+    --input-border: var(--color-sage-darker);
+    --input-hover: rgba(0, 0, 0, 0.05);
+    --input-scheme: light;
 }
 
 /* clear indicator of the active field, especially for keyboard users */
@@ -170,8 +207,10 @@ textarea:focus-visible {
     outline-offset: 1px;
 }
 
-input::placeholder {
-    color: var(--color-sage-darker);
+input::placeholder,
+textarea::placeholder {
+    color: var(--input-placeholder);
+    opacity: 1;
     font-family: var(--font-body);
 }
 
@@ -224,8 +263,9 @@ ul {
     margin: 5px 0;
     border: 1px solid #ccc;
     border-radius: var(--radius-sm);
-    /* dropdown lists sit under inputs, so they match the input color */
-    background: var(--color-input-bg);
+    /* solid (unlike the fields) so suggestions stay readable over whatever is under them */
+    background: var(--color-list-bg);
+    color: var(--color-text-input);
 }
 
 li {

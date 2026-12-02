@@ -11,7 +11,10 @@
     flex: 1;
     min-width: 100px;
     margin: 0;
-    border: 1px solid #ccc;
+    color: var(--color-sage-darker);
+    /* placeholder and outline match the text (overrides the light-card input defaults in styles.css) */
+    --input-placeholder: var(--color-sage-darker);
+    --input-border: var(--color-sage-darker);
 }
 
 .weather-form button {
@@ -102,5 +105,13 @@
 
 .fact-scientific {
     margin-top: 0;
+    color: var(--color-sage-darker);
+}
+/* DARK MODE -----------------------------
+   Lighter green for the weather location and specimen name. The cards stay off-white in
+   dark mode, so this is the lightest shade that still reads on them (4.4:1, above the
+   3:1 needed for heading-size text); sage-dark would drop to about 2.7:1. */
+[data-theme="dark"] .weather-location-text,
+[data-theme="dark"] .fact-name {
     color: var(--color-sage-darker);
 }

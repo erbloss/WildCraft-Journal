@@ -6,7 +6,6 @@ import EntryFilterMenu from "./components/EntryFilterMenu.jsx";
 import { EMPTY_FILTERS, matchesFilters, matchesSearch, getSpeciesTypes, parseEntryDate } from "./entryFilters.js";
 
 const ENTRIES_PER_PAGE = 15;
-import Header from "../../components/layout/Header.jsx";
 import Skeleton, { SkeletonGroup } from "../../components/ui/Skeleton";
 import "../../styles/styles.css"
 import "../../styles/journal.css"
@@ -117,7 +116,6 @@ export default function DashboardPage() {
 
     return (
         <div>
-            <Header title="My Journal" />
             {/* search box on the left; add, filter and sort icons on the right */}
             <div className="journal-toolbar" ref={listRef}>
                 <div className="journal-search">

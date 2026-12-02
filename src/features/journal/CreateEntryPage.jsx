@@ -1,6 +1,5 @@
 import { useNavigate } from "react-router-dom";
 import { createEntry, getUserID, uploadJournalImages } from "./journalService";
-import Header from "../../components/layout/Header";
 import JournalForm from "./components/JournalForm";
 import { useToast } from "../../components/ui/useFeedback";
 
@@ -54,8 +53,6 @@ export default function CreateEntryPage() {
 
     return (
         <div className="container-centered">
-            <Header title="New Entry" />
-
             <JournalForm
                 onSubmit={handleCreate}
                 submitText="Submit"

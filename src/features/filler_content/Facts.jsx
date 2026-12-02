@@ -26,7 +26,7 @@ export default function Facts() {
     }, []);
 
     return (
-        <div className="white-backer mb-10">
+        <div className="mt-10">
             <h2>Specimen of the Day:</h2>
 
             {/* skeleton shaped like the photo, names, and summary while they load */}
@@ -54,15 +54,16 @@ export default function Facts() {
                     )}
                     <h3 className="fact-name">{fact.commonName}</h3>
                     <p className="fact-scientific"><em>{fact.scientificName}</em></p>
-                    <p>{fact.summary}</p>
-                    <a
-                        className="button fact-link"
-                        href={fact.wikipediaUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                    >
-                        More info ≫
-                    </a>
+                    <p>{fact.summary}&nbsp;
+                        <a
+                            href={fact.wikipediaUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                        >
+                            more≫
+                        </a>
+                    </p>
+
                 </div>
             )}
         </div>

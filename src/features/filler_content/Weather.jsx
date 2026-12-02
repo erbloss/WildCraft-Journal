@@ -88,7 +88,7 @@ export default function Weather() {
     const { city, state } = location ? splitLocationName(location.name) : {};
 
     return (
-        <div className="white-backer mb-10">
+        <div className="mb-10">
             <h2>Today's Forecast:</h2>
 
             {/* Location search */}

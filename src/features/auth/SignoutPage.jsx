@@ -2,7 +2,6 @@ import { useState } from "react";
 import { signOut } from "./authService.js";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "../../components/ui/useFeedback";
-import Header from "../../components/layout/Header.jsx";
 
 export default function SignoutPage() {
     const toast = useToast();

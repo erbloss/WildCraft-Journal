@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
+// journal.css holds the toolbar styles shared with the dashboard
+import "../../styles/journal.css";
 import "../../styles/recipes.css";
 import RecipeForm from "./components/RecipeForm";
 import { createRecipe, getRecipes, deleteRecipe } from "./recipeService";
 import Skeleton, { SkeletonGroup } from "../../components/ui/Skeleton";
 import { useConfirm } from "../../components/ui/useFeedback";
-import Header from "../../components/layout/Header";
 import trashIcon from "../../assets/icons/trashcan.png";
 
 const NOTES_PREVIEW_LENGTH = 50;
@@ -58,6 +59,8 @@ export default function Recipes() {
     // animation state: id of the most recently added recipe (highlighted) and the recipe being removed
     const [addedId, setAddedId] = useState(null);
     const [removingId, setRemovingId] = useState(null);
+    // text in the toolbar search box; filters the table by title, notes or link
+    const [search, setSearch] = useState("");
 
     async function handleSaveRecipe(formData) {
         setSaving(true);
@@ -118,6 +121,13 @@ export default function Recipes() {
         return index < 10 ? "fade-in-up" : "";
     }
 
+    const query = search.trim().toLowerCase();
+    const visibleRecipes = query
+        ? recipes.filter((recipe) =>
+            [recipe.title, recipe.notes, recipe.url]
+                .some((field) => field?.toLowerCase().includes(query)))
+        : recipes;
+
     useEffect(() => {
         async function loadRecipes() {
             const { data, error } = await getRecipes();
@@ -134,23 +144,45 @@ export default function Recipes() {
 
     return (
         <div className="container-centered">
-            <Header title="Recipes" />
+            {/* same toolbar as the journal dashboard: search on the left, icon buttons on the right */}
+            <div className="journal-toolbar recipe-toolbar">
+                <div className="journal-search">
+                    {/* magnifier */}
+                    <svg className="journal-search-icon" viewBox="0 0 24 24" width="18" height="18"
+                        fill="none" stroke="currentColor" strokeWidth="2"
+                        strokeLinecap="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="M20 20l-4-4" />
+                    </svg>
+                    <input
+                        type="search"
+                        aria-label="Search recipes"
+                        placeholder="Search title, notes, link..."
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                    />
+                </div>
 
-
-            <div className="new-recipe-container">
-                <h2>
+                <div className="journal-tools">
+                    {/* opens / closes the new recipe form; the plus turns into an × while open */}
                     <button
                         type="button"
-                        className="collapse-toggle"
+                        className={`journal-tool-button recipe-add-button ${formOpen ? "open" : ""}`}
                         onClick={() => setFormOpen(!formOpen)}
                         aria-expanded={formOpen}
                         aria-controls="new-recipe-form"
+                        aria-label={formOpen ? "Close new recipe form" : "Add a recipe"}
+                        title={formOpen ? "Close new recipe form" : "Add a recipe"}
                     >
-                        <span className="collapse-icon" aria-hidden="true">{formOpen ? "−" : "+"}</span>
-                        Add a New Recipe
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                            strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                            <path d="M12 5v14M5 12h14" />
+                        </svg>
                     </button>
-                </h2>
+                </div>
+            </div>
 
+            <div className="new-recipe-container">
                 {/* animated open/close. Kept mounted so typed input isn't lost when collapsed;
                     'inert' stops keyboard users tabbing into the form while it is closed */}
                 <div
@@ -169,7 +201,20 @@ export default function Recipes() {
                 </div>
             </div>
 
-            <div className="existing-recipes">
+            {/* panel styled like the home page sections: small label, heading, then content */}
+            <section className="existing-recipes" aria-labelledby="recipes-heading">
+                <div className="recipes-heading-row">
+                    <div>
+                        <p className="recipes-label">Recipes</p>
+                        <h2 id="recipes-heading">From forest to kitchen</h2>
+                    </div>
+                    {!loading && recipes.length > 0 && (
+                        <span className="recipes-count">
+                            {recipes.length} {recipes.length === 1 ? "recipe" : "recipes"}
+                        </span>
+                    )}
+                </div>
+
                 {loadError && <p className="form-message">{loadError}</p>}
                 {deleteError && <p className="form-message">{deleteError}</p>}
 
@@ -188,10 +233,14 @@ export default function Recipes() {
                 )}
 
                 {!loading && !loadError && recipes.length === 0 && (
-                    <p className="form-message fade-in-up">No recipes yet. Add your first one above!</p>
+                    <p className="form-message fade-in-up">No recipes yet. Use the + button above to add your first one!</p>
                 )}
 
-                {!loading && recipes.length > 0 && (
+                {!loading && recipes.length > 0 && visibleRecipes.length === 0 && (
+                    <p className="form-message fade-in-up">No recipes match "{search.trim()}".</p>
+                )}
+
+                {!loading && visibleRecipes.length > 0 && (
                     <table className="recipe-table">
                         <thead>
                             <tr>
@@ -204,7 +253,7 @@ export default function Recipes() {
                             </tr>
                         </thead>
                         <tbody>
-                            {recipes.map((recipe, index) => (
+                            {visibleRecipes.map((recipe, index) => (
                                 <tr
                                     key={recipe.id}
                                     className={getRowClass(recipe, index)}
@@ -224,7 +273,7 @@ export default function Recipes() {
                                     {/* check mark if the user has made this recipe, blank if not */}
                                     <td className="recipe-made">
                                         {recipe.have_made && (
-                                            <span role="img" aria-label="Made">✓</span>
+                                            <span className="recipe-made-badge" role="img" aria-label="Made">✓</span>
                                         )}
                                     </td>
                                     <td className="recipe-date">{formatDate(recipe.created_at)}</td>
@@ -246,7 +295,7 @@ export default function Recipes() {
                         </tbody>
                     </table>
                 )}
-            </div>
+            </section>
 
         </div>
     )

@@ -81,12 +81,12 @@ Every animation here is switched off for users who have "reduce motion" turned o
 @keyframes row-added {
     from {
         opacity: 0;
-        background-color: var(--color-sage-light);
+        background-color: rgba(202, 120, 66, 0.35);
     }
 
     30% {
         opacity: 1;
-        background-color: var(--color-sage-light);
+        background-color: rgba(202, 120, 66, 0.35);
     }
 
     to {

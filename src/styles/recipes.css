@@ -1,123 +1,221 @@
 /* Styles for Recipes.jsx */
 
-/* NEW RECIPE (COLLAPSIBLE SECTION) ------ */
-/* the toggle button and +/− icon inherit this color */
-.new-recipe-container h2 {
-    color: white;
-    font-family: var(--font-body);
+/* TOOLBAR -------------------------------
+   Reuses the dashboard toolbar (.journal-toolbar, .journal-search, .journal-tool-button
+   in journal.css); these rules only fit it to the recipes page. */
+
+/* same width as the recipe table below, so the + lines up with its right edge */
+.recipe-toolbar {
+    width: 90%;
+    max-width: 900px;
+    margin-bottom: 10px;
 }
 
-.new-recipe-container h2:hover {
-    color: var(--color-cream);
+/* plus rotates into an × while the form is open */
+.recipe-add-button svg {
+    transition: transform 0.2s ease;
 }
 
-.collapse-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    gap: 10px;
-    background: none;
-    border: none;
-    padding: 0;
-    margin: 0;
-    min-width: 0;
-    color: inherit;
-    font: inherit;
-    letter-spacing: inherit;
-    text-transform: inherit;
-    text-align: left;
-    cursor: pointer;
+.recipe-add-button.open svg {
+    transform: rotate(45deg);
 }
 
-.collapse-toggle:hover {
-    background: none;
-    opacity: 0.8;
+@media (prefers-reduced-motion: reduce) {
+    .recipe-add-button svg {
+        transition: none;
+    }
 }
 
-/* fixed width so the title doesn't shift when the icon switches between + and − */
-.collapse-icon {
-    display: inline-block;
-    width: 1ch;
-    text-align: center;
+/* NEW RECIPE FORM (COLLAPSIBLE) --------- */
+.new-recipe-container {
+    width: 90%;
+    max-width: 900px;
 }
 
-/* RECIPE TABLE -------------------------- */
+/* RECIPE TABLE --------------------------
+   Styled to match the home page sections (home.css): a see-through dark panel with a
+   small orange label over an Amarante heading, cream text, and faint row dividers. */
 .existing-recipes {
     width: 90%;
     max-width: 900px;
+    box-sizing: border-box;
+    margin-bottom: 32px;
+    padding: 28px 32px 32px;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-panel);
+    backdrop-filter: blur(2px);
+    box-shadow: var(--shadow-card);
+    color: white;
     /* on narrow screens the table scrolls sideways instead of widening the page */
     overflow-x: auto;
+}
+
+.recipes-heading-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
     margin-bottom: 20px;
+}
+
+/* same as .home-section-label */
+.recipes-label {
+    margin: 0 0 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+}
+
+.recipes-heading-row h2 {
+    margin: 0;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    line-height: 1.2;
+}
+
+/* pill like the home page's faint inner cards */
+.recipes-count {
+    flex: 0 0 auto;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--color-sage-light);
+    font-size: 0.9rem;
+    font-weight: 600;
 }
 
 .recipe-table {
     width: 100%;
     border-collapse: collapse;
-    background-color: rgba(255, 255, 255, 0.85);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
     font-family: var(--font-body);
 }
 
+/* column headings use the small all-caps label style */
 .recipe-table th {
-    background-color: var(--color-sage-dark);
-    color: white;
+    padding: 0 12px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
     text-align: left;
-    padding: 10px 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-sage-light);
 }
 
 .recipe-table td {
-    padding: 10px 12px;
-    border-top: 1px solid var(--color-sage-light);
-    vertical-align: top;
-    color: var(--color-forest);
+    padding: 14px 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    vertical-align: middle;
+    line-height: 1.5;
+    color: var(--color-cream);
+}
+
+.recipe-table tbody tr:first-child td {
+    border-top: none;
+}
+
+/* same faint highlight as the home page step cards */
+.recipe-table tbody tr {
+    transition: background-color 0.15s ease;
 }
 
 .recipe-table tbody tr:hover {
-    background-color: var(--color-cream);
+    background-color: rgba(255, 255, 255, 0.08);
 }
 
+/* light text link with an orange underline: readable on the dark panel, still on-brand */
 .recipe-table a {
-    color: var(--color-accent);
+    color: white;
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
 }
 
-.recipe-title {
-    font-weight: bold;
+.recipe-table a:hover {
+    color: var(--color-sage-light);
+}
+
+/* scoped to the table so it outranks the .recipe-table td text color */
+.recipe-table .recipe-title {
+    font-weight: 700;
+    color: white;
 }
 
 .recipe-made {
     text-align: center;
-    font-size: 1.2em;
-    font-weight: bold;
-    color: var(--color-forest);
 }
 
-.recipe-date {
+/* orange circle like the home page's numbered steps */
+.recipe-made-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.recipe-table .recipe-date {
     white-space: nowrap;
+    color: var(--color-sage-light);
 }
 
 .recipe-delete {
     width: 1%;
     text-align: center;
-    vertical-align: middle;
+}
+
+/* the trashcan icon is black; flip it to white so it shows on the dark panel */
+.recipe-delete .icon-button img {
+    filter: invert(1);
+    opacity: 0.85;
+}
+
+.recipe-delete .icon-button:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.recipe-delete .icon-button:hover img {
+    opacity: 1;
 }
 
 /* RECIPE TABLE SKELETON ----------------- */
-/* matches the table's background while recipes load */
+/* sits inside the panel while recipes load; rows use the same faint dividers as the table */
 .recipe-skeleton {
-    background-color: rgba(255, 255, 255, 0.85);
-    border-radius: var(--radius-lg);
-    padding: 6px 12px;
+    padding: 0;
+}
+
+.recipe-skeleton .skeleton {
+    opacity: 0.25;
 }
 
 .recipe-skeleton-row {
     display: flex;
     gap: 16px;
-    padding: 6px 0;
-    border-top: 1px solid var(--color-sage-light);
+    padding: 10px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .recipe-skeleton-row:first-child {
     border-top: none;
+}
+
+/* small screens: tighter panel padding, count pill drops under the heading */
+@media (max-width: 767px) {
+    .existing-recipes {
+        width: calc(100% - 16px);
+        padding: 20px 16px;
+    }
+
+    .recipes-heading-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }

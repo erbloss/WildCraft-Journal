@@ -5,7 +5,6 @@ import defaultImage from "../../assets/images/leaf.png";
 import JournalForm from "./components/JournalForm";
 import ImageCarousel from "../../components/ui/ImageCarousel";
 import { getEntryImageUrls } from "../../utils/entryImages";
-import Header from "../../components/layout/Header";
 import { useToast, useConfirm } from "../../components/ui/useFeedback";
 import "../../styles/journal.css";
 
@@ -123,7 +122,6 @@ export default function EditEntryPage() {
 
     return (
         <div>
-            <Header title="Edit Entry" />
 
             {loading && (
                 <p className="text-centered entry-status" role="status">Loading entry...</p>

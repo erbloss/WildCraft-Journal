@@ -8,6 +8,7 @@ export default function LeftColumnContent() {
     return (
         <div className="left-column-content">
             <Weather />
+            <br />
             <Facts />
 
         </div>

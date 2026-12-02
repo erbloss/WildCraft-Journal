@@ -1,6 +1,5 @@
 import { useSearchParams } from "react-router-dom";
 
-import Header from "../../components/layout/Header";
 import ModeToggle from "./modeToggle";
 import ProfileSettings from "./ProfileSettings";
 import SecuritySettings from "./SecuritySettings";
@@ -35,7 +34,6 @@ export default function SettingsPage() {
 
     return (
         <div>
-            <Header title="Settings" />
 
             <div className="settings-layout">
                 <nav className="settings-nav" aria-label="Settings categories">
