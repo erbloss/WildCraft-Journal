@@ -52,12 +52,13 @@ export default function CreateEntryPage() {
 
 
     return (
-        <div className="container-centered">
+        <div className="container-centered mt-10">
             <JournalForm
                 onSubmit={handleCreate}
                 submitText="Submit"
                 stepped
             />
+
         </div >
     )
 };

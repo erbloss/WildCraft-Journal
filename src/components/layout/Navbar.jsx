@@ -104,7 +104,7 @@ export default function Navbar() {
                                     My Journal
                                 </NavLink>
                                 <NavLink to="/entries" viewTransition>New Entry</NavLink>
-                                <NavLink to="/recipes" viewTransition>Recipes</NavLink>
+                                <NavLink to="/recipes" viewTransition>My Recipes</NavLink>
                                 <NavLink to="/settings" viewTransition>Settings</NavLink>
                                 <NavLink to="/signout" viewTransition>Sign Out</NavLink>
                             </>

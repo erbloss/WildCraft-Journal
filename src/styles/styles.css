@@ -432,6 +432,13 @@ a.button {
     background-color: var(--color-sage-dark);
 }
 
+.outlined-container {
+    border: 1px white solid;
+    border-radius: 10px;
+    padding: 10px;
+    margin-top: 10px;
+}
+
 /* PAGE DIVIDER -------------------------- */
 .page-divider-container img {
     display: block;

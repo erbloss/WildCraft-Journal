@@ -14,36 +14,50 @@
     padding: 1rem;
     box-sizing: border-box;
     background-color: var(--color-surface);
-    overflow: hidden;
+    /* positioned + stacked above page-content so the tab can stick out over it.
+       No overflow clipping here (it would cut the tab off); the body clips instead. */
+    position: relative;
+    z-index: 1;
     transition: width 0.3s ease, flex-basis 0.3s ease, padding 0.3s ease;
 }
 
 /* COLLAPSIBLE LEFT COLUMN ---------------
-   The tab in PageContainer.jsx shrinks the column to a thin strip holding only the tab.
+   The tab in PageContainer.jsx shrinks the column to a thin edge with the tab hanging off it.
    .collapsed (two classes) outranks the small-screen .left-column width below. */
 .left-column.collapsed {
-    flex: 0 0 48px;
-    width: 48px;
+    flex: 0 0 10px;
+    width: 10px;
     padding: 0.5rem 0;
 }
 
-/* small square tab with double chevrons (overrides the default orange button) */
+/* tab attached to the column's right edge, sticking out over page-content.
+   Same background as the column and no left border/rounding, so it reads as
+   part of the column. It rides along with the edge as the column opens/closes. */
 .left-column-tab {
+    position: absolute;
+    top: .5rem;
+    left: 100%;
     display: grid;
     place-items: center;
-    width: 32px;
-    height: 32px;
+    width: 26px;
+    height: 52px;
     min-width: 0;
-    margin: 0 0 0.5rem auto;
+    margin: 0;
     padding: 0;
-    border: 1px solid var(--color-surface-text);
-    border-radius: var(--radius-sm);
-    background-color: transparent;
+    border: none;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    background-color: var(--color-surface);
     color: var(--color-surface-text);
+    /* soft shadow on the outer side only, so the seam with the column stays invisible */
+    box-shadow: 3px 2px 6px rgba(0, 0, 0, 0.18);
+    clip-path: inset(-10px -10px -10px 0);
+    transition: color 0.2s ease;
 }
 
+/* keep the background matched to the column; signal hover with the icon instead */
 .left-column-tab:hover {
-    background-color: var(--color-surface-hover);
+    background-color: var(--color-surface);
+    color: var(--color-accent);
 }
 
 .left-column-tab:focus-visible {
@@ -55,11 +69,7 @@
     transition: transform 0.3s ease;
 }
 
-/* centered in the strip, chevrons flipped to point outward (») */
-.left-column.collapsed .left-column-tab {
-    margin: 0 auto;
-}
-
+/* chevrons flipped to point outward (») */
 .left-column.collapsed .left-column-tab svg {
     transform: rotate(180deg);
 }
@@ -67,6 +77,9 @@
 /* content fades out, then is hidden once the column has finished closing */
 /* on opening, fade in after the column has mostly widened so text doesn't visibly rewrap */
 .left-column-body {
+    /* horizontal clip only: keeps content from spilling out while the column narrows,
+       without forcing a vertical scrollbar the way overflow: hidden would */
+    overflow-x: clip;
     opacity: 1;
     transition: opacity 0.2s ease 0.15s;
 }

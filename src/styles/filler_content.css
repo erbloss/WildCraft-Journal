@@ -89,6 +89,10 @@
 }
 
 /* FACTS --------------------------------- */
+.fact-container {
+    border-top: 2px solid var(--color-sage);
+}
+
 .fact-img {
     width: 100%;
     height: 140px;
@@ -107,6 +111,7 @@
     margin-top: 0;
     color: var(--color-sage-darker);
 }
+
 /* DARK MODE -----------------------------
    Lighter green for the weather location and specimen name. The cards stay off-white in
    dark mode, so this is the lightest shade that still reads on them (4.4:1, above the

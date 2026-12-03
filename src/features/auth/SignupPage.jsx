@@ -8,6 +8,8 @@ import { useToast } from "../../components/ui/useFeedback";
 
 export default function SignupPage() {
     const toast = useToast();
+    const [firstName, setFirstName] = useState("");
+    const [lastName, setLastName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [passwordRetyped, setPasswordRetyped] = useState("");
@@ -23,7 +25,7 @@ export default function SignupPage() {
         setLoading(true);
 
         if (password === passwordRetyped) {
-            const { error } = await signUp(email, password);
+            const { error } = await signUp(email, password, { firstName, lastName });
 
             setLoading(false);
 
@@ -55,6 +57,32 @@ export default function SignupPage() {
                     onSubmit={handleSubmit}>
                     <div className="flex-container orange-backer">
                         <div className="flex-section">
+                            <label htmlFor="firstName">First Name <small>(optional)</small></label>
+                            <input
+                                id="firstName"
+                                type="text"
+                                className="form-control"
+                                autoComplete="given-name"
+                                maxLength={50}
+                                value={firstName}
+                                onChange={(e) => setFirstName(e.target.value)}
+                            />
+                        </div>
+
+                        <div className="flex-section">
+                            <label htmlFor="lastName">Last Name <small>(optional)</small></label>
+                            <input
+                                id="lastName"
+                                type="text"
+                                className="form-control"
+                                autoComplete="family-name"
+                                maxLength={50}
+                                value={lastName}
+                                onChange={(e) => setLastName(e.target.value)}
+                            />
+                        </div>
+
+                        <div className="flex-section">
                             <label htmlFor="email">Email</label>
                             <input
                                 id="email"
@@ -80,7 +108,7 @@ export default function SignupPage() {
                         </div>
 
                         <div className="flex-section">
-                            <label htmlFor="password">Retype Password</label>
+                            <label htmlFor="passwordRetyped">Retype Password</label>
                             <input
                                 id="passwordRetyped"
                                 type="password"

@@ -143,7 +143,7 @@ export default function Recipes() {
     }, []);
 
     return (
-        <div className="container-centered">
+        <div className="container-centered mt-10">
             {/* same toolbar as the journal dashboard: search on the left, icon buttons on the right */}
             <div className="journal-toolbar recipe-toolbar">
                 <div className="journal-search">
@@ -182,7 +182,7 @@ export default function Recipes() {
                 </div>
             </div>
 
-            <div className="new-recipe-container">
+            <div className="new-recipe-container mt-10">
                 {/* animated open/close. Kept mounted so typed input isn't lost when collapsed;
                     'inert' stops keyboard users tabbing into the form while it is closed */}
                 <div

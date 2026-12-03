@@ -26,7 +26,7 @@ export default function Facts() {
     }, []);
 
     return (
-        <div className="mt-10">
+        <div className="mt-10 fact-container">
             <h2>Specimen of the Day:</h2>
 
             {/* skeleton shaped like the photo, names, and summary while they load */}

@@ -54,7 +54,7 @@
     text-align: center;
     /* deep forest gradient so the hero stands apart from the panels below */
     background:
-        linear-gradient(135deg, rgb(26, 34, 26), rgba(14, 66, 17, 0.9));
+        linear-gradient(130deg, var(--color-sage-darker), rgb(23, 29, 24), var(--color-accent));
     box-shadow: var(--shadow-card);
 }
 

@@ -127,7 +127,7 @@
 
 /* light text link with an orange underline: readable on the dark panel, still on-brand */
 .recipe-table a {
-    color: white;
+    color: var(--color-accent);
     text-decoration: underline;
     text-decoration-color: var(--color-accent);
     text-decoration-thickness: 2px;

@@ -39,7 +39,7 @@ export default function PageContainer() {
             <Navbar />
             <div className="page-container">
                 <aside className={collapsed ? "left-column collapsed" : "left-column"}>
-                    {/* small tab at the top: chevrons point the way the column will move */}
+                    {/* tab attached to the column's right edge: chevrons point the way the column will move */}
                     <button
                         type="button"
                         className="left-column-tab"

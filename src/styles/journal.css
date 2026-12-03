@@ -380,6 +380,7 @@ form {
     flex-direction: column;
     gap: 4px;
     margin-bottom: 8px;
+    padding: 10px;
 }
 
 .lat-long-row {
