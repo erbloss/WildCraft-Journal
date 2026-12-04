@@ -213,6 +213,21 @@ export default function DashboardPage() {
                         />
                     ))}
 
+                    {/* brand new journal: invite the user to add their first entry */}
+                    {entries.length === 0 && (
+                        <div className="journal-empty journal-empty-start">
+                            <p>Add your first entry to begin your journal</p>
+                            <Link to="/entries" viewTransition className="journal-first-entry-button">
+                                {/* plus */}
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                                    strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                                    <path d="M12 5v14M5 12h14" />
+                                </svg>
+                                New Entry
+                            </Link>
+                        </div>
+                    )}
+
                     {/* nothing matched: say so instead of showing an empty page */}
                     {sortedEntries.length === 0 && entries.length > 0 && (
                         <p className="journal-empty">

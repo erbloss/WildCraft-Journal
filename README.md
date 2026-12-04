@@ -4,6 +4,10 @@ A full-stack foraging journal built with **React 19**, **Vite**, and **Supabase*
 
 **🔗 Live demo:** [wildcraft-journal.vercel.app](https://wildcraft-journal.vercel.app)
 
+Explore with this demo account login
+**UN** sample@sample.com
+**PW** Sample00!
+
 ---
 
 ## 📸 Screenshots
