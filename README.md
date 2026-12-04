@@ -69,14 +69,21 @@ npm install
 
 In your Supabase project, create the following:
 
-**Tables** (each needs a `user_id` column that references `auth.users`, with RLS policies that limit rows to their owner):
+**Tables** (every table has RLS turned on, with policies that limit each row to its owner):
 
-| Table | Columns used by the app |
-| --- | --- |
-| `journal_entries` | `id`, `user_id`, `species_found`, `species_type`, `date`, `location_name`, `latitude`, `longitude`, `weather`, `notes`, `image_url`, `image_urls` (text[]), `created_at` |
-| `recipes` | `id`, `user_id`, `title`, `url`, `have_made`, `notes`, `created_at` |
+| Table | Columns used by the app | Owner column |
+| --- | --- | --- |
+| `journal_entries` | `id`, `user_id`, `species_found`, `species_type`, `date`, `location_name`, `latitude`, `longitude`, `weather`, `notes`, `image_url`, `image_urls` (text[]), `created_at` | `user_id` → `auth.users.id` |
+| `recipes` | `id`, `user_id`, `title`, `url`, `have_made`, `notes`, `created_at` | `user_id` → `auth.users.id` |
+| `users` | `id`, `first_name`, `last_name`, `birthday` (date), `profile_pic` (public image URL), `updated_at` | `id` → `auth.users.id` |
 
-**Storage bucket:** `journal-images`. It must be public, because the app shows photos by their public URL. Images are saved under `<user_id>/<timestamp>.<ext>`.
+The `users` table holds each account's profile and has at most one row per user. Its primary key, `id`, is the auth user's id. The app creates the row with an upsert, either at sign-up or the first time the profile is opened, using any name given at sign-up. Its RLS policies need to let a user **select**, **insert**, and **update** only the row where `id = auth.uid()`.
+
+**Storage bucket:** `journal-images`. It must be public, because the app shows photos by their public URL. Files are saved per user:
+- Journal photos: `<user_id>/<timestamp>.<ext>`
+- Profile pictures: `<user_id>/profile/<timestamp>-<uuid>.<ext>`
+
+**Account deletion function:** run [`supabase/delete_user.sql`](supabase/delete_user.sql) once in the Supabase SQL Editor. It creates the `delete_user()` function behind **Settings → Security → Delete account**. The function removes the caller's journal entries, recipes, `users` row, and auth account. It only ever acts on the signed-in user who calls it.
 
 ### 3. Add environment variables
 
@@ -111,20 +118,37 @@ Then open the local URL that Vite prints (usually http://localhost:5173).
 ## 📂 Project Structure
 
 ```text
+supabase/
+└── delete_user.sql        # account-deletion database function (run once in the SQL Editor)
+
 src/
-├── assets/            # icons, images, background textures
+├── main.jsx               # router setup, theme applied before first render
+├── assets/
+│   ├── data/              # species list for the autocomplete
+│   ├── icons/             # weather and UI icons
+│   ├── images/            # logo, leaf placeholder, dividers
+│   └── textures/          # background textures
 ├── components/
-│   ├── layout/        # Navbar, Footer, PageContainer, LeftColumnContent
-│   ├── map/           # map components (in progress)
-│   └── ui/            # Skeleton loaders, NotFoundPage
+│   ├── layout/            # Navbar, Header, Footer, PageContainer (collapsible left column), LeftColumnContent
+│   ├── map/               # map components (in progress)
+│   └── ui/                # Feedback (toasts + confirm dialog), ImageCarousel, Skeleton, NotFoundPage
 ├── features/
-│   ├── auth/          # login, signup, signout, ProtectedRoute
-│   ├── journal/       # dashboard, create/edit pages, JournalCard, JournalForm
-│   ├── recipes/       # recipes page, RecipeForm, recipeService
-│   └── filler_content/# Weather + Facts widgets and their API services
-├── lib/               # Supabase client, constants
-├── styles/            # styles, layout, journal, recipes, filler_content, animations
-└── utils/             # image preview, helpers
+│   ├── HomePage.jsx       # landing page
+│   ├── auth/              # Login, Signup, Signout pages, ProtectedRoute, authService
+│   ├── journal/
+│   │   ├── components/    # JournalCard, JournalForm, EntryFilterMenu, InputPredictor, SpeciesTypeDrowpdown
+│   │   ├── DashboardPage.jsx     # entry grid with search, filter, and sort toolbar
+│   │   ├── CreateEntryPage.jsx
+│   │   ├── EditEntryPage.jsx     # entry detail card with edit / delete
+│   │   ├── entryFilters.js
+│   │   └── journalService.js
+│   ├── recipes/           # Recipes page, RecipeForm, recipeService
+│   ├── settings/          # Settings page: Profile, Mode (light/dark), Security; settingsService, theme
+│   └── filler_content/    # Weather + Facts sidebar widgets and their API services
+├── lib/                   # Supabase client, constants
+├── styles/                # styles (global + design tokens), layout, auth, home, journal, recipes,
+│                          # settings, feedback, filler_content, animations
+└── utils/                 # image upload preview, entry image helpers, map helpers
 ```
 
 ---
