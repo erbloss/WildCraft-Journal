@@ -364,6 +364,36 @@ a.button {
     background-color: var(--color-sage-light);
 }
 
+/* SOIL BACKDROP -------------------------
+   Grayscale soil texture that fades darker toward the bottom of the screen.
+   Used by .page-content (signed-in pages) and .auth-page (sign in / sign up).
+   It lives on a ::before layer so the grayscale filter only affects the texture, not the page's content.
+   Layers, top to bottom: dark-mode shade, the fade, the soil photo. */
+.soil-backdrop {
+    position: relative;
+    /* own stacking context, so the z-index: -1 layer sits behind this element's content
+       but not behind the page itself */
+    isolation: isolate;
+}
+
+.soil-backdrop::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        linear-gradient(var(--color-texture-shade), var(--color-texture-shade)),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0.75) 100%),
+        url('../assets/textures/Texturelabs_Soil_120L.jpg');
+    background-size: cover;
+    background-position: center;
+    /* sized to the viewport, so the texture and fade stay put instead of stretching
+       when the page gets taller */
+    background-attachment: fixed;
+    filter: grayscale(1);
+}
+
 /* LAYOUT -------------------------------- */
 .container-centered {
     display: flex;

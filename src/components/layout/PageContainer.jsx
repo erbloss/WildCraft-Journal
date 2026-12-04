@@ -63,7 +63,7 @@ export default function PageContainer() {
                     </div>
                 </aside>
 
-                <main className="page-content">
+                <main className="page-content soil-backdrop">
                     <section className="background-wrap">
                         <div className="content-container">
                             <Outlet />

@@ -5,6 +5,7 @@ import { Link, useNavigate } from "react-router-dom";
 import Navbar from "../../components/layout/Navbar.jsx";
 import Footer from "../../components/layout/Footer.jsx";
 import { useToast } from "../../components/ui/useFeedback";
+import "../../styles/auth.css";
 
 export default function LoginPage() {
     const toast = useToast();
@@ -34,21 +35,23 @@ export default function LoginPage() {
     }
 
     return (
-        <div>
+        <div className="auth-shell">
 
             <Navbar />
 
-            <div className="container mt-5">
-                <h1>Sign In</h1>
-                <h3 className="text-centered">We're happy to see you back!</h3>
-                <form className="bordered-form" onSubmit={handleSubmit}>
-                    <div className="flex-container orange-backer">
+            {/* single dark panel, styled to match the Settings page (see auth.css) */}
+            <main className="auth-page soil-backdrop">
+                <section className="auth-panel">
+                    <h2>Sign In</h2>
+                    <p className="auth-intro">We're happy to see you back!</p>
+
+                    <form className="auth-form" onSubmit={handleSubmit}>
                         <div className="flex-section">
                             <label htmlFor="email">Email</label>
                             <input
                                 id="email"
                                 type="email"
-                                className="form-control"
+                                autoComplete="email"
                                 placeholder="you@example.com"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
@@ -61,7 +64,7 @@ export default function LoginPage() {
                             <input
                                 id="password"
                                 type="password"
-                                className="form-control"
+                                autoComplete="current-password"
                                 placeholder="Password"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
@@ -69,27 +72,21 @@ export default function LoginPage() {
                             />
                         </div>
 
-                        <button
-                            type="submit"
-                            className="btn btn-success w-100"
-                            disabled={loading}
-                        >
-                            {loading ? "Loading..." : "Sign In"}
+                        <button type="submit" disabled={loading}>
+                            {loading ? "Signing in..." : "Sign In"}
                         </button>
-                    </div>
-                </form>
+                    </form>
 
-                <p className="mt-3 text-centered">
-                    Don't have an account?{" "}
-                    <Link to="/signup" viewTransition>Sign Up</Link>
-                </p>
+                    {message && (
+                        <div className="alert" role="alert">{message}</div>
+                    )}
 
-                {message && (
-                    <div className={`alert text-centered ${message.startsWith("Error") ? "alert-danger" : "alert-success"}`}>
-                        {message}
-                    </div>
-                )}
-            </div>
+                    <p className="auth-switch">
+                        Don't have an account?{" "}
+                        <Link to="/signup" viewTransition>Sign Up</Link>
+                    </p>
+                </section>
+            </main>
 
             <Footer />
 

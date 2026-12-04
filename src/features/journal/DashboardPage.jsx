@@ -115,7 +115,7 @@ export default function DashboardPage() {
     }, []);
 
     return (
-        <div>
+        <div className="mt-10">
             {/* search box on the left; add, filter and sort icons on the right */}
             <div className="journal-toolbar" ref={listRef}>
                 <div className="journal-search">

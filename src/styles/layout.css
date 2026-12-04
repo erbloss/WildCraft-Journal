@@ -138,7 +138,7 @@
     /* the gradient is a shade layer: transparent in light mode, darkens the texture in dark mode */
     background-image:
         linear-gradient(var(--color-texture-shade), var(--color-texture-shade)),
-        url('../assets/textures/Texturelabs_Atmosphere_207XL.jpg');
+        url('../assets/textures/Texturelabs_Soil_120XL.jpg');
     background-size: cover;
     background-position: center;
     /* sized to the viewport instead of this element, so the texture doesn't zoom in
@@ -166,7 +166,7 @@
     inset: 0;
     background-image:
         linear-gradient(var(--color-texture-shade), var(--color-texture-shade)),
-        url('../assets/textures/Texturelabs_Soil_128S.jpg');
+        url('../assets/textures/Texturelabs_Soil_120XL.jpg');
     background-size: auto, 600px auto;
     background-repeat: repeat;
     background-position: top left;
@@ -369,12 +369,19 @@
     width: 100%;
     color: var(--color-sage-light);
     background-color: var(--color-footer);
-    position: relative;
-    height: 3rem;
+    position: sticky;
     bottom: 0;
     left: 0;
-
+    z-index: 2;
+    height: 3rem;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
     padding: 10px 0;
+}
+
+.footer p {
+    margin: 0;
 }
 
 /* HEADER ------------- */

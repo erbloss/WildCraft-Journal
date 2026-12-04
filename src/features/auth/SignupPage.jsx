@@ -5,6 +5,7 @@ import { Link, useNavigate } from "react-router-dom";
 import Navbar from "../../components/layout/Navbar.jsx";
 import Footer from "../../components/layout/Footer.jsx";
 import { useToast } from "../../components/ui/useFeedback";
+import "../../styles/auth.css";
 
 export default function SignupPage() {
     const toast = useToast();
@@ -46,40 +47,40 @@ export default function SignupPage() {
     }
 
     return (
-        <div>
+        <div className="auth-shell">
             <Navbar />
-            <div className="container mt-5">
-                <h1 >Welcome to WildCraft!</h1>
-                <h3 className="text-centered">Create an account here to begin your journaling journey.</h3>
 
-                <form
-                    className="bordered-form"
-                    onSubmit={handleSubmit}>
-                    <div className="flex-container orange-backer">
-                        <div className="flex-section">
-                            <label htmlFor="firstName">First Name <small>(optional)</small></label>
-                            <input
-                                id="firstName"
-                                type="text"
-                                className="form-control"
-                                autoComplete="given-name"
-                                maxLength={50}
-                                value={firstName}
-                                onChange={(e) => setFirstName(e.target.value)}
-                            />
-                        </div>
+            {/* single dark panel, styled to match the Settings page (see auth.css) */}
+            <main className="auth-page soil-backdrop">
+                <section className="auth-panel">
+                    <h2>Welcome to WildCraft!</h2>
+                    <p className="auth-intro">Create an account to begin your journaling journey.</p>
 
-                        <div className="flex-section">
-                            <label htmlFor="lastName">Last Name <small>(optional)</small></label>
-                            <input
-                                id="lastName"
-                                type="text"
-                                className="form-control"
-                                autoComplete="family-name"
-                                maxLength={50}
-                                value={lastName}
-                                onChange={(e) => setLastName(e.target.value)}
-                            />
+                    <form className="auth-form" onSubmit={handleSubmit}>
+                        <div className="auth-form-row">
+                            <div className="flex-section">
+                                <label htmlFor="firstName">First Name <small>(optional)</small></label>
+                                <input
+                                    id="firstName"
+                                    type="text"
+                                    autoComplete="given-name"
+                                    maxLength={50}
+                                    value={firstName}
+                                    onChange={(e) => setFirstName(e.target.value)}
+                                />
+                            </div>
+
+                            <div className="flex-section">
+                                <label htmlFor="lastName">Last Name <small>(optional)</small></label>
+                                <input
+                                    id="lastName"
+                                    type="text"
+                                    autoComplete="family-name"
+                                    maxLength={50}
+                                    value={lastName}
+                                    onChange={(e) => setLastName(e.target.value)}
+                                />
+                            </div>
                         </div>
 
                         <div className="flex-section">
@@ -87,7 +88,7 @@ export default function SignupPage() {
                             <input
                                 id="email"
                                 type="email"
-                                className="form-control"
+                                autoComplete="email"
                                 placeholder="you@example.com"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
@@ -100,7 +101,7 @@ export default function SignupPage() {
                             <input
                                 id="password"
                                 type="password"
-                                className="form-control"
+                                autoComplete="new-password"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                                 required
@@ -112,37 +113,30 @@ export default function SignupPage() {
                             <input
                                 id="passwordRetyped"
                                 type="password"
-                                className="form-control"
+                                autoComplete="new-password"
                                 value={passwordRetyped}
                                 onChange={(e) => setPasswordRetyped(e.target.value)}
                                 required
                             />
-
                         </div>
 
-                        <button
-                            type="submit"
-                            disabled={loading}
-                        >
-                            {loading ? "Loading..." : "Sign Up"}
+                        <button type="submit" disabled={loading}>
+                            {loading ? "Creating account..." : "Sign Up"}
                         </button>
-                    </div>
-                </form >
+                    </form>
 
-                <p className="mt-3 text-centered">
-                    Already have an account?{" "}
-                    <Link to="/login" viewTransition>Sign In</Link>
-                </p>
+                    {message && (
+                        <div className="alert" role="alert">{message}</div>
+                    )}
 
-                {
-                    message && (
-                        <div className={`alert text-centered ${message.startsWith("Error") ? "alert-danger" : "alert-success"}`}>
-                            {message}
-                        </div>
-                    )
-                }
-            </div >
+                    <p className="auth-switch">
+                        Already have an account?{" "}
+                        <Link to="/login" viewTransition>Sign In</Link>
+                    </p>
+                </section>
+            </main>
+
             <Footer />
-        </div >
+        </div>
     );
 }

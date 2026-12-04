@@ -94,7 +94,7 @@
 .entry-detail-info .entry-species {
     margin: 0;
     padding: 0;
-    color: var(--color-sage-light);
+    color: white;
 }
 
 .entry-detail-list {
@@ -137,6 +137,40 @@
     margin: 0;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+}
+
+/* edit / delete icons: margin-top auto pushes them to the bottom of the info column,
+   justify-content puts them on the right */
+.entry-detail-actions {
+    margin-top: auto;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.entry-action-button {
+    color: var(--color-sage-light);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* .icon-button prefix beats the shared .icon-button:hover, whose light fill would hide the icon */
+.icon-button.entry-action-button:hover,
+.icon-button.entry-action-button.is-active {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: white;
+}
+
+.entry-action-button:focus-visible {
+    outline: 2px solid var(--color-sage-light);
+    outline-offset: 2px;
+}
+
+/* return arrow sits beside the "Back to Journal" text */
+.button-with-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
 }
 
 /* stack image above details on small screens (same breakpoint as the hamburger menu) */
