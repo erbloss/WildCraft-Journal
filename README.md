@@ -3,10 +3,9 @@
 A full-stack foraging journal built with **React 19**, **Vite**, and **Supabase**. Users sign up, log the wild plants and mushrooms they find (with photos, location, weather, and notes), and keep a private recipe collection for what they forage.
 
 **🔗 Live demo:** [wildcraft-journal.vercel.app](https://wildcraft-journal.vercel.app)
+
 **Explore a demo account with the following login credentials:**
-
 UN sample@sample.com
-
 PW Sample00!
 
 ---
